@@ -23,7 +23,7 @@ export async function isRoomBookedForDates(
     .from("reservas")
     .select("*", { count: "exact", head: true })
     .eq("quarto_id", quartoId)
-    .neq("status", "cancelado")
+    .eq("status", "pago")
     .lt("data_inicio", dataFim)
     .gt("data_fim", dataInicio);
   if (error) throw error;
@@ -31,8 +31,9 @@ export async function isRoomBookedForDates(
 }
 
 /**
- * Conta quantas reservas ativas (não canceladas) existem para um quarto
- * num determinado período, e se ainda há unidades livres.
+ * Conta quantas reservas CONFIRMADAS (pagas) existem para um quarto
+ * num determinado período. Reservas pendentes não ocupam o quarto —
+ * só passam a ocupar quando o admin as confirma (status 'pago').
  */
 export async function countActiveReservations(
   quartoId: number,
@@ -44,7 +45,7 @@ export async function countActiveReservations(
     .from("reservas")
     .select("*", { count: "exact", head: true })
     .eq("quarto_id", quartoId)
-    .neq("status", "cancelado")
+    .eq("status", "pago")
     .lt("data_inicio", dataFim)
     .gt("data_fim", dataInicio);
   if (error) throw error;
