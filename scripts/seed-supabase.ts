@@ -56,7 +56,7 @@ const initialServices = [
     cor_secundaria: "#000000",
     logo_url: "",
     banner_url: "",
-    path: "/servicos/gorila-eletronica",
+    path: "/loja",
   },
   {
     id: "gorila-mininus",

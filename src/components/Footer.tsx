@@ -75,7 +75,7 @@ export default function Footer() {
               {[
                 { label: "Hostel", path: "/servicos/hostel" },
                 { label: "GBSOM", path: "/servicos/gb-som" },
-                { label: "GorilaTech - loja", path: "/servicos/gorila-eletronica" },
+                { label: "GorilaTech - loja", path: "/loja" },
                 { label: "Gorila Mininus", path: "/servicos/gorila-mininus" },
               ].map((item) => (
                 <li key={item.path} translate="no">
@@ -93,7 +93,18 @@ export default function Footer() {
               {siteConfig.contact_address && (
                 <li className="flex items-start space-x-3">
                   <MapPin size={18} className="text-primary shrink-0 mt-1" />
-                  <span className="text-zinc-400 text-sm">{siteConfig.contact_address}</span>
+                  <a
+                    href={
+                      siteConfig.contact_maps_url?.trim()
+                        ? siteConfig.contact_maps_url
+                        : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(siteConfig.contact_address)}`
+                    }
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-zinc-400 text-sm hover:text-primary transition-colors"
+                  >
+                    {siteConfig.contact_address}
+                  </a>
                 </li>
               )}
               {siteConfig.contact_phone && (

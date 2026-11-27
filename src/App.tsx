@@ -65,6 +65,8 @@ export default function App() {
           <Route path="/loja/carrinho" element={<PublicLayout><Cart /></PublicLayout>} />
           <Route path="/servicos" element={<PublicLayout><Services /></PublicLayout>} />
           <Route path="/servicos/hostel" element={<PublicLayout><Hostel /></PublicLayout>} />
+          {/* Gorila Tech é a loja: tudo o que for vendido vive em /loja */}
+          <Route path="/servicos/gorila-eletronica" element={<Navigate to="/loja" replace />} />
           <Route path="/servicos/:serviceId" element={<PublicLayout><GenericServicePage /></PublicLayout>} />
           <Route path="/portfolio" element={<PublicLayout><Portfolio /></PublicLayout>} />
           <Route path="/portfólio" element={<Navigate to="/portfolio" replace />} />
