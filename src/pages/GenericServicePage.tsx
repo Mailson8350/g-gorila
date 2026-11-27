@@ -1,4 +1,5 @@
-﻿import { Link, useParams } from "react-router-dom";
+﻿
+import { Link, useParams } from "react-router-dom";
 import { useSettings } from "../contexts/SettingsContext";
 import { motion } from "motion/react";
 import { useState, useEffect, FormEvent, useMemo } from "react";
@@ -443,11 +444,6 @@ export default function GenericServicePage({ serviceId: propServiceId }: { servi
       <div className="max-w-7xl mx-auto px-4 -mt-20 relative z-20">
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
           <div className="lg:col-span-3 space-y-12">
-            <div className="bg-white p-12 rounded-[2.5rem] shadow-xl border border-zinc-100">
-              <h2 className="text-2xl sm:text-3xl md:text-3xl lg:text-4xl font-black uppercase italic tracking-tighter mb-8">{t("generic_service_offering_title")}</h2>
-              <p className="text-zinc-600 text-lg leading-relaxed whitespace-pre-wrap">{descricao}</p>
-            </div>
-
             <div className="space-y-8">
               <h2 className="text-2xl sm:text-3xl md:text-3xl lg:text-4xl font-black uppercase italic tracking-tighter">{t("generic_service_options_title")}</h2>
               {loadingItems ? (
