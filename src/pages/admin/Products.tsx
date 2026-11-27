@@ -1,4 +1,4 @@
-import { useState, useEffect, FormEvent } from "react";
+﻿import { useState, useEffect, FormEvent } from "react";
 import { Plus, Trash2, Edit, Search } from "lucide-react";
 import ImageField from "../../components/admin/ImageField";
 import { mediaUrl } from "../../lib/media";
@@ -125,7 +125,7 @@ export default function AdminProducts() {
             <input
               type="text"
               placeholder="Pesquisar por nome ou categoria..."
-              className="w-full pl-12 pr-4 py-3 bg-white dark:bg-zinc-900 border border-zinc-200 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 outline-none transition-all"
+              className="w-full pl-12 pr-4 py-3 bg-white dark:bg-zinc-900 border border-zinc-200 rounded-xl text-sm focus:ring-2 focus:ring-primary-hover outline-none transition-all"
             />
           </div>
         </div>
@@ -165,7 +165,7 @@ export default function AdminProducts() {
                     </span>
                   </td>
                   <td className="px-8 py-4">
-                    <p className="text-sm font-black text-emerald-600">
+                    <p className="text-sm font-black text-sucesso">
                       {product.preco.toLocaleString("pt-GW", { style: "currency", currency: "XOF" })}
                     </p>
                   </td>
@@ -174,14 +174,14 @@ export default function AdminProducts() {
                       <button
                         type="button"
                         onClick={() => openEdit(product)}
-                        className="p-2 text-zinc-400 dark:text-zinc-500 hover:text-blue-500 hover:bg-blue-50 rounded-lg transition-colors"
+                        className="p-2 text-zinc-400 dark:text-zinc-500 hover:text-info hover:bg-[#E5EDFB] rounded-lg transition-colors"
                       >
                         <Edit size={18} />
                       </button>
                       <button
                         type="button"
                         onClick={() => handleDelete(product.id)}
-                        className="p-2 text-zinc-400 dark:text-zinc-500 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors"
+                        className="p-2 text-zinc-400 dark:text-zinc-500 hover:text-erro hover:bg-[#FAE9E9] rounded-lg transition-colors"
                       >
                         <Trash2 size={18} />
                       </button>
@@ -212,7 +212,7 @@ export default function AdminProducts() {
                     type="text"
                     value={formData.nome}
                     onChange={(e) => setFormData({ ...formData, nome: e.target.value })}
-                    className="w-full bg-zinc-50 dark:bg-zinc-800 border-none rounded-xl px-4 py-3 focus:ring-2 focus:ring-emerald-500"
+                    className="w-full bg-zinc-50 dark:bg-zinc-800 border-none rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary-hover"
                   />
                 </div>
                 <div className="space-y-2">
@@ -221,7 +221,7 @@ export default function AdminProducts() {
                     required
                     value={formData.categoria_id}
                     onChange={(e) => setFormData({ ...formData, categoria_id: e.target.value })}
-                    className="w-full bg-zinc-50 dark:bg-zinc-800 border-none rounded-xl px-4 py-3 focus:ring-2 focus:ring-emerald-500"
+                    className="w-full bg-zinc-50 dark:bg-zinc-800 border-none rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary-hover"
                   >
                     <option value="">Selecionar...</option>
                     {categories.map((cat) => (
@@ -239,7 +239,7 @@ export default function AdminProducts() {
                   rows={3}
                   value={formData.descricao}
                   onChange={(e) => setFormData({ ...formData, descricao: e.target.value })}
-                  className="w-full bg-zinc-50 dark:bg-zinc-800 border-none rounded-xl px-4 py-3 focus:ring-2 focus:ring-emerald-500 resize-none"
+                  className="w-full bg-zinc-50 dark:bg-zinc-800 border-none rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary-hover resize-none"
                 />
               </div>
               <div className="space-y-2">
@@ -249,7 +249,7 @@ export default function AdminProducts() {
                   type="number"
                   value={formData.preco}
                   onChange={(e) => setFormData({ ...formData, preco: e.target.value })}
-                  className="w-full bg-zinc-50 dark:bg-zinc-800 border-none rounded-xl px-4 py-3 focus:ring-2 focus:ring-emerald-500"
+                  className="w-full bg-zinc-50 dark:bg-zinc-800 border-none rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary-hover"
                 />
               </div>
               <ImageField

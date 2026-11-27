@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+﻿import { useMemo } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import {
   Building2,
@@ -119,7 +119,7 @@ export default function DigitalCardPage() {
                   </button>
                   <button
                     onClick={handleWhatsApp}
-                    className="inline-flex items-center justify-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-5 py-3 text-sm font-bold text-emerald-700 transition hover:scale-[1.01]"
+                    className="inline-flex items-center justify-center gap-2 rounded-full border border-[#B5DCC5] bg-[#E8F3ED] px-5 py-3 text-sm font-bold text-sucesso transition hover:scale-[1.01]"
                   >
                     <MessageCircle size={18} />
                     WhatsApp
@@ -138,7 +138,7 @@ export default function DigitalCardPage() {
                       href={profile.linkedin}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center justify-center gap-2 rounded-full border border-sky-200 bg-sky-50 px-5 py-3 text-sm font-bold text-sky-700 transition hover:scale-[1.01]"
+                      className="inline-flex items-center justify-center gap-2 rounded-full border border-info bg-[#E5EDFB] px-5 py-3 text-sm font-bold text-info transition hover:scale-[1.01]"
                     >
                       <Linkedin size={18} />
                       LinkedIn

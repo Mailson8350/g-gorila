@@ -9,15 +9,36 @@
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Poppins", sans-serif;
   
-  --color-primary: #FFC107;
-  --color-secondary: #111111;
-  --color-support: #2A2A2A;
-  --color-accent: #3B82F6;
+  /* Paleta centralizada (ver :root abaixo) */
+  --color-primary: var(--amarelo-principal);
+  --color-primary-hover: var(--amarelo-escuro);
+  --color-primary-light: var(--amarelo-claro);
+  --color-secondary: var(--grafite);
+  --color-support: var(--grafite);
+  --color-fundo: var(--fundo);
+  --color-borda: var(--borda);
+  --color-sucesso: var(--sucesso);
+  --color-erro: var(--erro);
+  --color-info: var(--info);
+  --color-accent: var(--info);
+}
+
+:root {
+  --amarelo-principal: #FFC107;
+  --amarelo-escuro: #E0A800;
+  --amarelo-claro: #FFF4CC;
+  --grafite: #1F2937;
+  --fundo: #FAFAF7;
+  --borda: #E5E7EB;
+  --sucesso: #2E9E5B;
+  --erro: #D64545;
+  --info: #2F6FDB;
 }
 
 @layer base {
   body {
-    @apply antialiased text-secondary bg-white font-sans;
+    @apply antialiased text-secondary font-sans;
+    background-color: var(--fundo);
   }
   
   h1, h2, h3, h4, h5, h6 {
@@ -30,9 +51,24 @@
   p { @apply text-[16px] leading-relaxed; }
 }
 
+@layer utilities {
+  .text-sucesso { color: var(--sucesso); }
+  .text-erro { color: var(--erro); }
+  .text-info { color: var(--info); }
+  .bg-sucesso { background-color: var(--sucesso); }
+  .bg-erro { background-color: var(--erro); }
+  .bg-info { background-color: var(--info); }
+}
+
 @layer components {
   .btn-primary {
-    @apply bg-primary hover:bg-yellow-500 text-secondary px-8 py-3 rounded-lg font-bold transition-all hover:scale-105 active:scale-95;
+    @apply bg-primary text-secondary px-8 py-3 rounded-lg font-medium transition-all hover:scale-105 active:scale-95;
+    background-color: var(--amarelo-principal);
+    color: var(--grafite);
+  }
+
+  .btn-primary:hover {
+    background-color: var(--amarelo-escuro);
   }
   
   .btn-secondary {

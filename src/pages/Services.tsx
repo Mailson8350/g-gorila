@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+﻿import { Link } from "react-router-dom";
 import { Bed, Music, Zap, Star, Layout, ArrowRight, ShoppingBag } from "lucide-react";
 import { motion } from "motion/react";
 import MediaImage from "../components/MediaImage";
@@ -20,7 +20,7 @@ export default function Services() {
   };
 
   return (
-    <div className="min-h-screen bg-white pb-24">
+    <div className="min-h-screen bg-fundo pb-24">
       {/* Header */}
       <div className="bg-secondary text-white py-32 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -58,7 +58,7 @@ export default function Services() {
                   className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                   referrerPolicy="no-referrer"
                 />
-                <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors" />
+                <div className="absolute inset-0 bg-secondary/20 group-hover:bg-secondary/40 transition-colors" />
                 <div 
                   className="absolute top-6 left-6 text-secondary p-4 rounded-xl shadow-xl transition-all group-hover:scale-110"
                   style={{ backgroundColor: service.cor_paleta || "#FFC107" }}

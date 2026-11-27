@@ -1,4 +1,4 @@
-import { CheckCircle2, Trash2, XCircle } from "lucide-react";
+﻿import { CheckCircle2, Trash2, XCircle } from "lucide-react";
 import { useAdminList } from "../../hooks/useAdminList";
 import AdminErrorBanner from "../../components/admin/AdminErrorBanner";
 import { adminFetch } from "../../lib/adminApi";
@@ -46,7 +46,7 @@ export default function AdminServiceRequests() {
         <button
           type="button"
           onClick={refresh}
-          className="text-xs font-black uppercase tracking-widest text-zinc-500 dark:text-zinc-400 dark:text-zinc-500 hover:text-black"
+          className="text-xs font-black uppercase tracking-widest text-zinc-500 dark:text-zinc-400 dark:text-zinc-500 hover:text-secondary"
         >
           Atualizar lista
         </button>
@@ -82,14 +82,14 @@ export default function AdminServiceRequests() {
                     </td>
                     <td className="px-6 py-4">
                       <div className="font-bold">{s.servico_nome || s.servico_id}</div>
-                      {s.opcao_nome && <div className="text-xs text-emerald-700">{s.opcao_nome}</div>}
+                      {s.opcao_nome && <div className="text-xs text-sucesso">{s.opcao_nome}</div>}
                     </td>
                     <td className="px-6 py-4 text-zinc-600 dark:text-zinc-300 max-w-xs">{s.mensagem || "—"}</td>
                     <td className="px-6 py-4 text-xs text-zinc-500 dark:text-zinc-400 dark:text-zinc-500 whitespace-nowrap">
                       {s.data ? new Date(s.data).toLocaleString("pt-PT") : "—"}
                     </td>
                     <td className="px-6 py-4">
-                      <span className="text-[10px] font-black uppercase px-2 py-1 rounded-full bg-amber-100 text-amber-800">
+                      <span className="text-[10px] font-black uppercase px-2 py-1 rounded-full bg-primary-light text-secondary">
                         {s.status}
                       </span>
                     </td>
@@ -97,18 +97,18 @@ export default function AdminServiceRequests() {
                       <button
                         type="button"
                         onClick={() => updateStatus(s.id, "concluido")}
-                        className="p-2 text-emerald-500 hover:bg-emerald-50 rounded-lg"
+                        className="p-2 text-sucesso hover:bg-[#E8F3ED] rounded-lg"
                       >
                         <CheckCircle2 size={18} />
                       </button>
                       <button
                         type="button"
                         onClick={() => updateStatus(s.id, "cancelado")}
-                        className="p-2 text-amber-500 hover:bg-amber-50 rounded-lg"
+                        className="p-2 text-primary-hover hover:bg-primary-light rounded-lg"
                       >
                         <XCircle size={18} />
                       </button>
-                      <button type="button" onClick={() => remove(s.id)} className="p-2 text-red-400 hover:bg-red-50 rounded-lg">
+                      <button type="button" onClick={() => remove(s.id)} className="p-2 text-erro hover:bg-[#FAE9E9] rounded-lg">
                         <Trash2 size={18} />
                       </button>
                     </td>

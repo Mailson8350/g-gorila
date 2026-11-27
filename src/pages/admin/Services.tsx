@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+﻿import React, { useState, useEffect } from "react";
 import { Plus, Save, Palette, Link as LinkIcon, Globe, Trash2 } from "lucide-react";
 import { useSettings } from "../../contexts/SettingsContext";
 import ImageField from "../../components/admin/ImageField";
@@ -28,7 +28,7 @@ export default function AdminServices() {
     descricao_fr: "",
     descricao_es: "",
     cor_paleta: "#FFC107",
-    cor_secundaria: "#000000",
+    cor_secundaria: "#1F2937",
     logo_url: "",
     banner_url: "",
     path: ""
@@ -299,8 +299,8 @@ export default function AdminServices() {
                   <div>
                     <label className="text-[10px] font-bold uppercase text-zinc-400 dark:text-zinc-500 ml-1">Cor Secundária</label>
                     <div className="flex items-center space-x-4">
-                      <input type="color" name="cor_secundaria" value={formData.cor_secundaria || "#000000"} onChange={handleChange} className="w-12 h-12 rounded-lg cursor-pointer overflow-hidden border-none" />
-                      <input type="text" name="cor_secundaria" value={formData.cor_secundaria || "#000000"} onChange={handleChange} className="flex-1 bg-zinc-50 dark:bg-zinc-800 p-3 rounded-xl border-none underline decoration-2 underline-offset-4" style={{ textDecorationColor: formData.cor_secundaria || "#000000" }} />
+                      <input type="color" name="cor_secundaria" value={formData.cor_secundaria || "#1F2937"} onChange={handleChange} className="w-12 h-12 rounded-lg cursor-pointer overflow-hidden border-none" />
+                      <input type="text" name="cor_secundaria" value={formData.cor_secundaria || "#1F2937"} onChange={handleChange} className="flex-1 bg-zinc-50 dark:bg-zinc-800 p-3 rounded-xl border-none underline decoration-2 underline-offset-4" style={{ textDecorationColor: formData.cor_secundaria || "#1F2937" }} />
                     </div>
                   </div>
                   <ImageField
@@ -343,7 +343,7 @@ export default function AdminServices() {
                 <button 
                   type="button"
                   onClick={handleDelete}
-                  className="text-red-500 font-bold flex items-center space-x-2 hover:bg-red-50 px-4 py-2 rounded-xl transition-all"
+                  className="text-erro font-bold flex items-center space-x-2 hover:bg-[#FAE9E9] px-4 py-2 rounded-xl transition-all"
                 >
                   <Trash2 size={18} />
                   <span>Eliminar Serviço</span>

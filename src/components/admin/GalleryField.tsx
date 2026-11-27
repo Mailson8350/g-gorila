@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+﻿import { useRef, useState } from "react";
 import { ImagePlus, Loader2, Trash2 } from "lucide-react";
 import { mediaUrl } from "../../lib/media";
 
@@ -87,7 +87,7 @@ export default function GalleryField({ label, value, onChange, folder = "portfol
                 type="button"
                 onClick={() => removeAt(i)}
                 aria-label={`Remover foto ${i + 1}`}
-                className="absolute top-2 right-2 p-1.5 rounded-full bg-white/90 text-red-600 opacity-0 group-hover:opacity-100 transition-opacity shadow"
+                className="absolute top-2 right-2 p-1.5 rounded-full bg-white/90 text-erro opacity-0 group-hover:opacity-100 transition-opacity shadow"
               >
                 <Trash2 size={14} />
               </button>
@@ -124,9 +124,9 @@ export default function GalleryField({ label, value, onChange, folder = "portfol
         </button>
       </div>
 
-      {uploadError && <p className="text-sm text-red-600 font-medium">{uploadError}</p>}
+      {uploadError && <p className="text-sm text-erro font-medium">{uploadError}</p>}
       {value.length > 0 && !uploading && !uploadError && (
-        <p className="text-xs text-emerald-600 font-medium">Galeria atualizada. Clique em Guardar para aplicar.</p>
+        <p className="text-xs text-sucesso font-medium">Galeria atualizada. Clique em Guardar para aplicar.</p>
       )}
     </div>
   );

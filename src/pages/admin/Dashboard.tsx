@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+﻿import { useState, useEffect } from "react";
 import { ShoppingBag, Calendar, MessageSquare, Users, TrendingUp, Briefcase, Inbox, ArrowUpRight } from "lucide-react";
 import { motion } from "motion/react";
 import { adminFetchJson, isAdminFetchError } from "../../lib/adminApi";
@@ -124,9 +124,9 @@ export default function AdminDashboard() {
   const statusClass = (status?: string) => {
     if (!status) return "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300";
     const lower = status.toLowerCase();
-    if (lower.includes("pend")) return "bg-amber-100 text-amber-700";
-    if (lower.includes("confi") || lower.includes("aceit")) return "bg-emerald-100 text-emerald-700";
-    if (lower.includes("canc") || lower.includes("rej")) return "bg-rose-100 text-rose-700";
+    if (lower.includes("pend")) return "bg-primary-light text-secondary";
+    if (lower.includes("confi") || lower.includes("aceit")) return "bg-[#D6EADD] text-sucesso";
+    if (lower.includes("canc") || lower.includes("rej")) return "bg-[#F6DCDC] text-erro";
     return "bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300";
   };
 
@@ -150,7 +150,7 @@ export default function AdminDashboard() {
           </p>
         </div>
         <div className="bg-white/95 px-6 py-3 rounded-3xl shadow-xl border border-zinc-200/70 flex items-center space-x-3 backdrop-blur-xl">
-          <div className="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-pulse" />
+          <div className="w-2.5 h-2.5 bg-sucesso rounded-full animate-pulse" />
           <span className="text-sm font-semibold uppercase tracking-[0.3em] text-secondary">Sistema Online</span>
         </div>
       </div>
@@ -166,7 +166,7 @@ export default function AdminDashboard() {
           >
             <div className="flex items-center justify-between mb-6">
               <div className={`${card.color} p-4 rounded-3xl shadow-sm`}>{card.icon}</div>
-              <div className="text-xs font-semibold uppercase tracking-[0.35em] text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">
+              <div className="text-xs font-semibold uppercase tracking-[0.35em] text-sucesso bg-[#E8F3ED] px-3 py-1 rounded-full">
                 +12%
               </div>
             </div>
@@ -226,7 +226,7 @@ export default function AdminDashboard() {
           </div>
         </div>
 
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary via-rose-500 to-violet-700 p-10 text-white shadow-2xl">
+        <div className="relative overflow-hidden rounded-3xl bg-secondary p-10 text-white shadow-2xl border-t-4 border-primary">
           <div className="relative z-10">
             <h3 className="text-2xl font-display font-bold uppercase tracking-tight mb-5">Dica do Sistema</h3>
             <p className="text-sm leading-7 text-white/90 mb-10 italic">

@@ -1,4 +1,4 @@
-import { Link, useParams } from "react-router-dom";
+﻿import { Link, useParams } from "react-router-dom";
 import { useSettings } from "../contexts/SettingsContext";
 import { motion } from "motion/react";
 import { useState, useEffect, FormEvent, useMemo } from "react";
@@ -19,8 +19,8 @@ function fallbackSobreFromSiteConfig(site: SiteSettings) {
     descricao_en: site.about_desc_en || "",
     descricao_fr: site.about_desc_pt || "",
     descricao_es: site.about_desc_pt || "",
-    cor_paleta: "#14B8A6",
-    cor_secundaria: "#000000",
+    cor_paleta: "#FFC107",
+    cor_secundaria: "#1F2937",
     logo_url: site.logo_url || "",
     banner_url: site.about_image || site.hero_image || "",
     path: "/sobre",
@@ -152,7 +152,7 @@ export default function GenericServicePage({ serviceId: propServiceId }: { servi
   /** Página institucional: layout e hierarquia de conteúdo distintos dos serviços (sem repetir intro no herói). */
   if (isAbout) {
     const slogan = siteConfig.slogan?.trim();
-    const accent = service.cor_paleta || "#14B8A6";
+    const accent = service.cor_paleta || "#FFC107";
     /** Fundo do herói: prioriza hero/banner para não repetir a mesma foto institucional no corpo. */
     const aboutHeroBg =
       siteConfig.hero_image?.trim() ||
@@ -255,7 +255,7 @@ export default function GenericServicePage({ serviceId: propServiceId }: { servi
               {descricao.trim() ? (
                 <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
                   <div className="lg:col-span-5 space-y-3">
-                    <p className="text-[10px] font-black uppercase tracking-[0.25em] text-teal-700/80">{L.intro}</p>
+                    <p className="text-[10px] font-black uppercase tracking-[0.25em] text-primary-hover">{L.intro}</p>
                     <div className="h-1 w-12 rounded-full" style={{ backgroundColor: accent }} />
                   </div>
                   <div className="lg:col-span-7">
@@ -286,7 +286,7 @@ export default function GenericServicePage({ serviceId: propServiceId }: { servi
                 <div className="grid md:grid-cols-2 gap-6">
                   {aboutMission ? (
                     <div className="rounded-3xl bg-white p-8 ring-1 ring-zinc-200/80 shadow-sm">
-                      <div className="flex items-center gap-3 mb-4 text-teal-800">
+                      <div className="flex items-center gap-3 mb-4 text-secondary">
                         <Target size={22} strokeWidth={2.25} />
                         <h3 className="text-xs font-black uppercase tracking-widest">{L.mission}</h3>
                       </div>
@@ -295,7 +295,7 @@ export default function GenericServicePage({ serviceId: propServiceId }: { servi
                   ) : null}
                   {aboutVision ? (
                     <div className="rounded-3xl bg-white p-8 ring-1 ring-zinc-200/80 shadow-sm">
-                      <div className="flex items-center gap-3 mb-4 text-teal-800">
+                      <div className="flex items-center gap-3 mb-4 text-secondary">
                         <Compass size={22} strokeWidth={2.25} />
                         <h3 className="text-xs font-black uppercase tracking-widest">{L.vision}</h3>
                       </div>
@@ -307,7 +307,7 @@ export default function GenericServicePage({ serviceId: propServiceId }: { servi
 
               {aboutValues ? (
                 <div className="rounded-3xl bg-zinc-900 text-zinc-100 p-8 md:p-10">
-                  <div className="flex items-center gap-3 mb-5 text-teal-300">
+                  <div className="flex items-center gap-3 mb-5 text-primary">
                     <Heart size={22} strokeWidth={2.25} />
                     <h3 className="text-xs font-black uppercase tracking-widest">{L.values}</h3>
                   </div>
@@ -340,7 +340,7 @@ export default function GenericServicePage({ serviceId: propServiceId }: { servi
                 <button
                   type="button"
                   onClick={() => openRequest(null)}
-                  className="px-8 py-4 rounded-2xl font-black uppercase text-sm tracking-wide text-black shadow-lg transition hover:opacity-90"
+                  className="px-8 py-4 rounded-2xl font-black uppercase text-sm tracking-wide text-secondary shadow-lg transition hover:opacity-90"
                   style={{ backgroundColor: accent }}
                 >
                   {L.cta}
@@ -357,7 +357,7 @@ export default function GenericServicePage({ serviceId: propServiceId }: { servi
         </div>
 
         {showRequestModal && (
-          <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+          <div className="fixed inset-0 bg-secondary/60 z-50 flex items-center justify-center p-4">
             <div className="bg-white rounded-[2rem] w-full max-w-md p-8 relative text-zinc-900">
               <button
                 type="button"
@@ -375,7 +375,7 @@ export default function GenericServicePage({ serviceId: propServiceId }: { servi
                 <p className="text-sm text-zinc-500 mb-6">{t("generic_request_general_prefix")} {serviceNome}</p>
               )}
               {submitStatus === "ok" ? (
-                <p className="text-emerald-600 font-bold text-center py-8">{t("generic_request_success")}</p>
+                <p className="text-sucesso font-bold text-center py-8">{t("generic_request_success")}</p>
               ) : (
                 <form onSubmit={handleSolicitar} className="space-y-3">
                   <input
@@ -409,7 +409,7 @@ export default function GenericServicePage({ serviceId: propServiceId }: { servi
                   <button type="submit" disabled={submitStatus === "loading"} className="w-full btn-primary disabled:opacity-50">
                     {submitStatus === "loading" ? t("contact_status_loading") : t("generic_request_submit")}
                   </button>
-                  {submitStatus === "error" && <p className="text-red-600 text-sm">{submitError}</p>}
+                  {submitStatus === "error" && <p className="text-erro text-sm">{submitError}</p>}
                 </form>
               )}
             </div>
@@ -420,7 +420,7 @@ export default function GenericServicePage({ serviceId: propServiceId }: { servi
   }
 
   return (
-    <div className="min-h-screen bg-stone-50 pb-24">
+    <div className="min-h-screen bg-fundo pb-24">
       <div className="relative h-[70vh] flex items-center justify-center overflow-hidden bg-secondary">
         <div className="absolute inset-0">
           <MediaImage src={heroBanner} alt={serviceNome} className="w-full h-full object-cover opacity-50" />
@@ -476,7 +476,7 @@ export default function GenericServicePage({ serviceId: propServiceId }: { servi
                         <h3 className="font-black uppercase italic text-lg mb-1">{item.nome}</h3>
                         <p className="text-zinc-500 text-xs mb-4 line-clamp-2">{item.descricao}</p>
                         <div className="flex items-center justify-between pt-4 border-t border-zinc-50">
-                          <span className="font-black" style={{ color: service.cor_secundaria || "#059669" }}>
+                          <span className="font-black" style={{ color: service.cor_secundaria || "#1F2937" }}>
                             {formatPrice(item.preco || 0)}
                           </span>
                           <button
@@ -503,13 +503,13 @@ export default function GenericServicePage({ serviceId: propServiceId }: { servi
               <button
                 type="button"
                 onClick={() => openRequest(null)}
-                className="w-full py-4 rounded-2xl font-black uppercase bg-white text-black mb-3 flex items-center justify-center gap-2"
+                className="w-full py-4 rounded-2xl font-black uppercase bg-white text-secondary mb-3 flex items-center justify-center gap-2"
               >
                 <MessageSquare size={18} /> {t("generic_request_button")}
               </button>
               <Link
                 to="/loja"
-                className="w-full py-4 rounded-2xl font-bold uppercase flex items-center justify-center gap-2 mb-3 ring-2 ring-white/20 hover:bg-white hover:text-black transition-colors"
+                className="w-full py-4 rounded-2xl font-bold uppercase flex items-center justify-center gap-2 mb-3 ring-2 ring-white/20 hover:bg-white hover:text-secondary transition-colors"
               >
                 <ShoppingBag size={18} /> {t("generic_request_visit_store")}
               </Link>
@@ -536,7 +536,7 @@ export default function GenericServicePage({ serviceId: propServiceId }: { servi
               <p className="text-sm text-zinc-500 mb-6">Pedido geral — {serviceNome}</p>
             )}
             {submitStatus === "ok" ? (
-              <p className="text-emerald-600 font-bold text-center py-8">Enviado com sucesso!</p>
+              <p className="text-sucesso font-bold text-center py-8">Enviado com sucesso!</p>
             ) : (
               <form onSubmit={handleSolicitar} className="space-y-3">
                 <input
@@ -570,7 +570,7 @@ export default function GenericServicePage({ serviceId: propServiceId }: { servi
                 <button type="submit" disabled={submitStatus === "loading"} className="w-full btn-primary disabled:opacity-50">
                   {submitStatus === "loading" ? t("contact_status_loading") : t("generic_request_submit")}
                 </button>
-                {submitStatus === "error" && <p className="text-red-600 text-sm">{submitError}</p>}
+                {submitStatus === "error" && <p className="text-erro text-sm">{submitError}</p>}
               </form>
             )}
           </div>

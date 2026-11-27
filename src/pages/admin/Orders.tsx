@@ -1,4 +1,4 @@
-import { Trash2, CheckCircle2, XCircle } from "lucide-react";
+﻿import { Trash2, CheckCircle2, XCircle } from "lucide-react";
 import { useAdminList } from "../../hooks/useAdminList";
 import AdminErrorBanner from "../../components/admin/AdminErrorBanner";
 import { adminFetch } from "../../lib/adminApi";
@@ -87,10 +87,10 @@ export default function AdminOrders() {
                       <span
                         className={`px-3 py-1 rounded-full text-[10px] font-black uppercase ${
                           p.status === "concluido"
-                            ? "bg-emerald-100 text-emerald-700"
+                            ? "bg-[#D6EADD] text-sucesso"
                             : p.status === "cancelado"
-                              ? "bg-red-100 text-red-700"
-                              : "bg-amber-100 text-amber-700"
+                              ? "bg-[#F6DCDC] text-erro"
+                              : "bg-primary-light text-secondary"
                         }`}
                       >
                         {p.status}
@@ -100,21 +100,21 @@ export default function AdminOrders() {
                       <div className="flex justify-end gap-2">
                         <button
                           onClick={() => updateStatus(p.id, "concluido")}
-                          className="p-2 text-emerald-500 hover:bg-emerald-50 rounded-lg"
+                          className="p-2 text-sucesso hover:bg-[#E8F3ED] rounded-lg"
                           title="Concluir"
                         >
                           <CheckCircle2 size={18} />
                         </button>
                         <button
                           onClick={() => updateStatus(p.id, "cancelado")}
-                          className="p-2 text-amber-500 hover:bg-amber-50 rounded-lg"
+                          className="p-2 text-primary-hover hover:bg-primary-light rounded-lg"
                           title="Cancelar"
                         >
                           <XCircle size={18} />
                         </button>
                         <button
                           onClick={() => deletePedido(p.id)}
-                          className="p-2 text-red-400 hover:bg-red-50 rounded-lg"
+                          className="p-2 text-erro hover:bg-[#FAE9E9] rounded-lg"
                           title="Eliminar"
                         >
                           <Trash2 size={18} />

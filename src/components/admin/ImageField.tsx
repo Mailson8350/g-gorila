@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+﻿import { useRef, useState } from "react";
 import { Image as ImageIcon, Loader2, Upload } from "lucide-react";
 import MediaImage from "../MediaImage";
 
@@ -86,7 +86,7 @@ export default function ImageField({
         )}
         {uploading && (
           <div className="absolute inset-0 bg-white/80 flex items-center justify-center">
-            <Loader2 className="animate-spin text-emerald-600" size={28} />
+            <Loader2 className="animate-spin text-sucesso" size={28} />
           </div>
         )}
       </div>
@@ -114,9 +114,9 @@ export default function ImageField({
         </button>
       </div>
 
-      {uploadError && <p className="text-sm text-red-600 font-medium">{uploadError}</p>}
+      {uploadError && <p className="text-sm text-erro font-medium">{uploadError}</p>}
       {value && !uploading && !uploadError && (
-        <p className="text-xs text-emerald-600 font-medium">Imagem carregada. Clique em Guardar para aplicar.</p>
+        <p className="text-xs text-sucesso font-medium">Imagem carregada. Clique em Guardar para aplicar.</p>
       )}
 
       <div className="relative">
@@ -128,7 +128,7 @@ export default function ImageField({
             setUploadError(null);
             onChange(e.target.value);
           }}
-          className="w-full bg-zinc-50 border-none rounded-xl pl-10 pr-4 py-3 focus:ring-2 focus:ring-emerald-500 text-sm"
+          className="w-full bg-zinc-50 border-none rounded-xl pl-10 pr-4 py-3 focus:ring-2 focus:ring-primary-hover text-sm"
           placeholder="/uploads/pasta/ficheiro.jpg"
         />
       </div>

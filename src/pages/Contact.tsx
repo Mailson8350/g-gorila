@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+﻿import React, { useState } from "react";
 import { Mail, Phone, MapPin, Check, MessageSquare, Clock } from "lucide-react";
 import { motion } from "motion/react";
 import { useSettings } from "../contexts/SettingsContext";
@@ -48,7 +48,7 @@ export default function Contact() {
   };
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-fundo">
       {/* Header */}
       <div className="bg-secondary text-white py-32 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -169,16 +169,16 @@ export default function Contact() {
                 <motion.div 
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  className="bg-emerald-50 border border-emerald-100 p-10 rounded-2xl text-center"
+                  className="bg-[#E8F3ED] border border-[#CFE8D9] p-10 rounded-2xl text-center"
                 >
-                  <div className="w-20 h-20 bg-emerald-500 text-white rounded-full flex items-center justify-center mx-auto mb-6 shadow-xl">
+                  <div className="w-20 h-20 bg-sucesso text-white rounded-full flex items-center justify-center mx-auto mb-6 shadow-xl">
                     <Check size={40} />
                   </div>
-                  <h3 className="text-2xl font-display font-bold text-emerald-900 mb-2">{t("contact_status_success")}</h3>
-                  <p className="text-emerald-700">{t("contact_status_success_desc")}</p>
+                  <h3 className="text-2xl font-display font-bold text-sucesso mb-2">{t("contact_status_success")}</h3>
+                  <p className="text-sucesso">{t("contact_status_success_desc")}</p>
                   <button 
                     onClick={() => setStatus("idle")}
-                    className="mt-8 text-emerald-600 font-bold hover:underline"
+                    className="mt-8 text-sucesso font-bold hover:underline"
                   >
                     {t("contact_form_submit")}
                   </button>
@@ -235,7 +235,7 @@ export default function Contact() {
                     {status === "loading" ? t("contact_status_loading") : t("contact_form_submit")}
                   </button>
                   {status === "error" && (
-                    <p className="text-red-500 text-center font-bold text-sm">{t("contact_status_error")}</p>
+                    <p className="text-erro text-center font-bold text-sm">{t("contact_status_error")}</p>
                   )}
                 </form>
               )}

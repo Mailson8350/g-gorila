@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, FormEvent } from "react";
+﻿import { useCallback, useEffect, useState, FormEvent } from "react";
 import { Plus, Save, Trash2, X, Edit } from "lucide-react";
 import ImageField from "./ImageField";
 import Modal from "../ui/Modal";
@@ -101,9 +101,9 @@ export default function ServiceOptionsPanel({ servicoId, servicoNome }: Props) {
 
   if (servicoId === "hostel") {
     return (
-      <div className="bg-amber-50 border border-amber-200 rounded-2xl p-6 text-sm text-amber-900">
+      <div className="bg-primary-light border border-primary-hover rounded-2xl p-6 text-sm text-secondary">
         <p className="font-bold mb-1">Hostel — quartos e reservas</p>
-        <p className="text-amber-800">
+        <p className="text-secondary">
           As opções de alojamento deste serviço são geridas em{" "}
           <strong>Admin → Reservas</strong> (separador Quartos).
         </p>
@@ -131,7 +131,7 @@ export default function ServiceOptionsPanel({ servicoId, servicoNome }: Props) {
             setForm(emptyOpcao(servicoId));
             setShowModal(true);
           }}
-          className="bg-emerald-500 text-black px-5 py-2.5 rounded-xl font-bold flex items-center gap-2 hover:bg-emerald-400 shrink-0"
+          className="bg-sucesso text-secondary px-5 py-2.5 rounded-xl font-bold flex items-center gap-2 hover:bg-sucesso shrink-0"
         >
           <Plus size={18} />
           Nova opção
@@ -162,7 +162,7 @@ export default function ServiceOptionsPanel({ servicoId, servicoNome }: Props) {
                     <h4 className="font-bold truncate">{o.nome}</h4>
                     <span
                       className={`text-[9px] font-black uppercase px-2 py-0.5 rounded-full shrink-0 ${
-                        o.disponivel ? "bg-emerald-100 text-emerald-700" : "bg-red-100 text-red-700"
+                        o.disponivel ? "bg-[#D6EADD] text-sucesso" : "bg-[#F6DCDC] text-erro"
                       }`}
                     >
                       {o.disponivel ? "Ativo" : "Oculto"}
@@ -177,14 +177,14 @@ export default function ServiceOptionsPanel({ servicoId, servicoNome }: Props) {
                         setForm({ ...o, disponivel: o.disponivel ? 1 : 0 });
                         setShowModal(true);
                       }}
-                      className="text-xs font-bold uppercase flex items-center gap-1 text-zinc-600 dark:text-zinc-300 hover:text-black"
+                      className="text-xs font-bold uppercase flex items-center gap-1 text-zinc-600 dark:text-zinc-300 hover:text-secondary"
                     >
                       <Edit size={14} /> Editar
                     </button>
                     <button
                       type="button"
                       onClick={() => handleDelete(o.id)}
-                      className="text-xs font-bold uppercase flex items-center gap-1 text-red-500 hover:text-red-700"
+                      className="text-xs font-bold uppercase flex items-center gap-1 text-erro hover:text-erro"
                     >
                       <Trash2 size={14} /> Eliminar
                     </button>
@@ -202,6 +202,7 @@ export default function ServiceOptionsPanel({ servicoId, servicoNome }: Props) {
         title={form?.id ? "Editar opção" : "Nova opção"}
         maxWidth="max-w-lg"
       >
+            {form && (
             <form onSubmit={handleSave} className="p-6 space-y-4">
               <div>
                 <label className="text-[10px] font-bold uppercase text-zinc-400 dark:text-zinc-500 ml-1">Nome</label>
@@ -253,19 +254,20 @@ export default function ServiceOptionsPanel({ servicoId, servicoNome }: Props) {
                   type="checkbox"
                   checked={Number(form.disponivel) === 1}
                   onChange={(e) => setForm({ ...form, disponivel: e.target.checked ? 1 : 0 })}
-                  className="w-5 h-5 accent-emerald-500"
+                  className="w-5 h-5 accent-primary-hover"
                 />
                 <span className="text-sm font-bold">Visível no site público</span>
               </label>
               <button
                 type="submit"
                 disabled={saving}
-                className="w-full bg-black text-white py-4 rounded-xl font-black uppercase tracking-widest flex items-center justify-center gap-2 hover:bg-emerald-500 hover:text-black disabled:opacity-50"
+                className="w-full bg-secondary text-white py-4 rounded-xl font-black uppercase tracking-widest flex items-center justify-center gap-2 hover:bg-sucesso hover:text-secondary disabled:opacity-50"
               >
                 <Save size={18} />
                 {saving ? "A guardar..." : "Guardar opção"}
               </button>
             </form>
+            )}
       </Modal>
     </div>
   );

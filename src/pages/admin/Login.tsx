@@ -1,4 +1,4 @@
-import { useState, FormEvent } from "react";
+﻿import { useState, FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { Lock, User, ArrowRight } from "lucide-react";
 import SeoHead from "../../components/SeoHead";
@@ -31,7 +31,7 @@ export default function AdminLogin() {
   };
 
   return (
-    <div className="min-h-screen bg-stone-50 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-fundo flex items-center justify-center p-4">
       <SeoHead title="Admin Login" />
       <div className="max-w-md w-full">
         <div className="text-center mb-12">
@@ -44,7 +44,7 @@ export default function AdminLogin() {
             />
           </div>
           <h1 translate="no" className="text-4xl font-black text-zinc-950 dark:text-white uppercase italic tracking-tighter">
-            Gorila <span className="text-emerald-500">Admin</span>
+            Gorila <span className="text-sucesso">Admin</span>
           </h1>
           <p className="text-zinc-500 dark:text-zinc-400 dark:text-zinc-500 mt-2 font-medium">Painel de Gestão Empresarial</p>
         </div>
@@ -59,7 +59,7 @@ export default function AdminLogin() {
                   type="text" 
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
-                  className="w-full bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 rounded-2xl pl-12 pr-4 py-4 text-secondary focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all outline-none"
+                  className="w-full bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 rounded-2xl pl-12 pr-4 py-4 text-secondary focus:ring-2 focus:ring-primary-hover focus:border-transparent transition-all outline-none"
                   placeholder="admin"
                 />
               </div>
@@ -73,14 +73,14 @@ export default function AdminLogin() {
                   type="password" 
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 rounded-2xl pl-12 pr-4 py-4 text-secondary focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all outline-none"
+                  className="w-full bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 rounded-2xl pl-12 pr-4 py-4 text-secondary focus:ring-2 focus:ring-primary-hover focus:border-transparent transition-all outline-none"
                   placeholder="••••••••"
                 />
               </div>
             </div>
 
             {error && (
-              <div className="bg-red-500/10 border border-red-500/20 text-red-500 text-xs font-bold py-3 rounded-xl text-center">
+              <div className="bg-erro/10 border border-erro/20 text-erro text-xs font-bold py-3 rounded-xl text-center">
                 {error}
               </div>
             )}

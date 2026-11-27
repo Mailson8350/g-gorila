@@ -1,4 +1,4 @@
-import { Mail, Trash2, CheckCircle, Clock } from "lucide-react";
+﻿import { Mail, Trash2, CheckCircle, Clock } from "lucide-react";
 import { useAdminList } from "../../hooks/useAdminList";
 import AdminErrorBanner from "../../components/admin/AdminErrorBanner";
 import { adminFetch } from "../../lib/adminApi";
@@ -33,7 +33,7 @@ export default function AdminMessages() {
         <button
           type="button"
           onClick={refresh}
-          className="text-xs font-black uppercase tracking-widest text-zinc-500 dark:text-zinc-400 dark:text-zinc-500 hover:text-black"
+          className="text-xs font-black uppercase tracking-widest text-zinc-500 dark:text-zinc-400 dark:text-zinc-500 hover:text-secondary"
         >
           Atualizar lista
         </button>
@@ -63,7 +63,7 @@ export default function AdminMessages() {
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                   <div>
                     <h3 className="text-lg font-black uppercase italic tracking-tight">{msg.nome}</h3>
-                    <p className="text-sm text-emerald-600 font-bold">{msg.email}</p>
+                    <p className="text-sm text-sucesso font-bold">{msg.email}</p>
                   </div>
                   <div className="flex items-center space-x-2 text-zinc-400 dark:text-zinc-500 text-xs font-bold uppercase tracking-widest">
                     <Clock size={14} />
@@ -80,7 +80,7 @@ export default function AdminMessages() {
               <div className="flex flex-col justify-center space-y-2">
                 <button
                   type="button"
-                  className="p-3 bg-zinc-100 dark:bg-zinc-800 text-zinc-400 dark:text-zinc-500 hover:bg-emerald-100 hover:text-emerald-600 rounded-xl transition-all"
+                  className="p-3 bg-zinc-100 dark:bg-zinc-800 text-zinc-400 dark:text-zinc-500 hover:bg-[#D6EADD] hover:text-sucesso rounded-xl transition-all"
                   title="Marcar como lida"
                 >
                   <CheckCircle size={20} />
@@ -88,7 +88,7 @@ export default function AdminMessages() {
                 <button
                   type="button"
                   onClick={() => handleDelete(msg.id)}
-                  className="p-3 bg-zinc-100 dark:bg-zinc-800 text-zinc-400 dark:text-zinc-500 hover:bg-red-100 hover:text-red-600 rounded-xl transition-all"
+                  className="p-3 bg-zinc-100 dark:bg-zinc-800 text-zinc-400 dark:text-zinc-500 hover:bg-[#F6DCDC] hover:text-erro rounded-xl transition-all"
                 >
                   <Trash2 size={20} />
                 </button>

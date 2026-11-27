@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+﻿import { Link } from "react-router-dom";
 import { Menu, X, ShoppingBag, Globe, Coins } from "lucide-react";
 import { useState } from "react";
 import { useSettings } from "../contexts/SettingsContext";
@@ -90,7 +90,7 @@ export default function Navbar() {
                 </span>
               )}
             </Link>
-            <Link to="/servicos/hostel" className="bg-primary hover:bg-yellow-500 text-secondary px-6 py-2.5 rounded-lg text-sm font-bold transition-all hover:scale-105">
+            <Link to="/servicos/hostel" className="bg-primary hover:bg-primary-hover text-secondary px-6 py-2.5 rounded-lg text-sm font-bold transition-all hover:scale-105">
               {t("reserve_now")}
             </Link>
           </div>

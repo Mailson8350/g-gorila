@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+﻿import React, { useState, useEffect } from "react";
 import { Briefcase, Plus, Save, Trash2, Camera, Calendar, Tag, FileText } from "lucide-react";
 import ImageField from "../../components/admin/ImageField";
 import GalleryField from "../../components/admin/GalleryField";
@@ -238,7 +238,7 @@ export default function AdminPortfolio() {
                   <button 
                     type="button"
                     onClick={handleDelete}
-                    className="text-red-500 font-bold flex items-center space-x-2 hover:bg-red-50 px-4 py-2 rounded-xl transition-all"
+                    className="text-erro font-bold flex items-center space-x-2 hover:bg-[#FAE9E9] px-4 py-2 rounded-xl transition-all"
                   >
                     <Trash2 size={18} />
                     <span>Eliminar Projeto</span>

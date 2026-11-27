@@ -1,4 +1,4 @@
-import { useState, useEffect, FormEvent } from "react";
+﻿import { useState, useEffect, FormEvent } from "react";
 import { Plus, Trash2, Edit } from "lucide-react";
 
 export default function AdminCategories() {
@@ -60,7 +60,7 @@ export default function AdminCategories() {
             required
             value={nome}
             onChange={(e) => setNome(e.target.value)}
-            className="w-full bg-zinc-50 dark:bg-zinc-800 rounded-xl px-4 py-3 mt-1 focus:ring-2 focus:ring-emerald-500 border-none"
+            className="w-full bg-zinc-50 dark:bg-zinc-800 rounded-xl px-4 py-3 mt-1 focus:ring-2 focus:ring-primary-hover border-none"
           />
         </div>
         <button type="submit" className="btn-primary inline-flex items-center gap-2">
@@ -102,14 +102,14 @@ export default function AdminCategories() {
                       setEditingId(cat.id);
                       setNome(cat.nome);
                     }}
-                    className="p-2 text-zinc-400 dark:text-zinc-500 hover:text-blue-500 rounded-lg"
+                    className="p-2 text-zinc-400 dark:text-zinc-500 hover:text-info rounded-lg"
                   >
                     <Edit size={18} />
                   </button>
                   <button
                     type="button"
                     onClick={() => handleDelete(cat.id)}
-                    className="p-2 text-zinc-400 dark:text-zinc-500 hover:text-red-500 rounded-lg"
+                    className="p-2 text-zinc-400 dark:text-zinc-500 hover:text-erro rounded-lg"
                   >
                     <Trash2 size={18} />
                   </button>

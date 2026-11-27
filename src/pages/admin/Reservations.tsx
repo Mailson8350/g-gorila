@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+﻿import React, { useState, useEffect } from "react";
 import { Calendar, Mail, CheckCircle2, XCircle, Trash2, Home, Plus, Save, Edit } from "lucide-react";
 import ImageField from "../../components/admin/ImageField";
 import { mediaUrl } from "../../lib/media";
@@ -126,9 +126,15 @@ export default function AdminReservations() {
         method: "DELETE",
         headers: { "Authorization": `Bearer ${token}` }
       });
-      if (res.ok) fetchData();
+      if (res.ok) {
+        fetchData();
+      } else {
+        const data = await res.json().catch(() => null);
+        alert(data?.error || "Não foi possível eliminar o quarto.");
+      }
     } catch (e) {
       console.error(e);
+      alert("Erro de rede ao eliminar o quarto.");
     }
   };
 
@@ -212,8 +218,8 @@ export default function AdminReservations() {
                     </td>
                     <td className="px-6 py-4">
                       <span className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest ${
-                        res.status === 'pago' ? 'bg-emerald-100 text-emerald-700' :
-                        res.status === 'cancelado' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-700'
+                        res.status === 'pago' ? 'bg-[#D6EADD] text-sucesso' :
+                        res.status === 'cancelado' ? 'bg-[#F6DCDC] text-erro' : 'bg-primary-light text-secondary'
                       }`}>
                         {res.status}
                       </span>
@@ -222,21 +228,21 @@ export default function AdminReservations() {
                       <div className="flex items-center justify-end space-x-2">
                         <button
                           onClick={() => handleUpdateStatus(res.id, 'pago')}
-                          className="p-2 text-emerald-500 hover:bg-emerald-50 rounded-lg transition-all"
+                          className="p-2 text-sucesso hover:bg-[#E8F3ED] rounded-lg transition-all"
                           title="Marcar como Pago"
                         >
                           <CheckCircle2 size={18} />
                         </button>
                         <button
                           onClick={() => handleUpdateStatus(res.id, 'cancelado')}
-                          className="p-2 text-amber-500 hover:bg-amber-50 rounded-lg transition-all"
+                          className="p-2 text-primary-hover hover:bg-primary-light rounded-lg transition-all"
                           title="Cancelar"
                         >
                           <XCircle size={18} />
                         </button>
                         <button
                           onClick={() => handleDeleteReserva(res.id)}
-                          className="p-2 text-red-400 hover:bg-red-50 rounded-lg transition-all"
+                          className="p-2 text-erro hover:bg-[#FAE9E9] rounded-lg transition-all"
                           title="Eliminar"
                         >
                           <Trash2 size={18} />
@@ -254,7 +260,7 @@ export default function AdminReservations() {
           <div className="flex justify-end">
             <button
               onClick={() => { setEditingQuarto({ id: 0, nome: "", descricao: "", preco_noite: 0, imagem: "", disponivel: 1, num_quartos: 1 }); setShowQuartoModal(true); }}
-              className="bg-emerald-500 text-black px-6 py-3 rounded-xl font-bold flex items-center space-x-2 hover:bg-emerald-400 transition-all shadow-lg"
+              className="bg-sucesso text-secondary px-6 py-3 rounded-xl font-bold flex items-center space-x-2 hover:bg-sucesso transition-all shadow-lg"
               >
                 <Plus size={20} />
                 <span>Novo Quarto</span>
@@ -267,10 +273,10 @@ export default function AdminReservations() {
                   <img src={mediaUrl(q.imagem)} alt={q.nome} className="w-full h-full object-cover group-hover:scale-110 transition-all duration-500" referrerPolicy="no-referrer" />
                   <div className="absolute top-4 right-4 flex items-center gap-2 bg-white/95 backdrop-blur-sm px-3 py-2 rounded-xl shadow-md">
                     <span
-                      className={`h-3 w-3 rounded-full ${q.disponivel ? "bg-emerald-500" : "bg-red-500"}`}
+                      className={`h-3 w-3 rounded-full ${q.disponivel ? "bg-sucesso" : "bg-erro"}`}
                       aria-hidden
                     />
-                    <span className={`text-[10px] font-black uppercase tracking-widest ${q.disponivel ? "text-emerald-800" : "text-red-700"}`}>
+                    <span className={`text-[10px] font-black uppercase tracking-widest ${q.disponivel ? "text-sucesso" : "text-erro"}`}>
                       {q.disponivel ? "Disponível" : "Ocupado"}
                     </span>
                   </div>
@@ -278,7 +284,7 @@ export default function AdminReservations() {
                 <div className="p-6 space-y-4">
                   <div className="flex items-center justify-between">
                     <h3 className="font-black uppercase italic tracking-tighter text-xl">{q.nome}</h3>
-                    <div className="font-mono font-bold text-emerald-600">{q.preco_noite.toLocaleString()} F/noite</div>
+                    <div className="font-mono font-bold text-sucesso">{q.preco_noite.toLocaleString()} F/noite</div>
                   </div>
                   {typeof q.num_quartos === "number" && q.num_quartos > 1 && (
                     <p className="text-xs text-zinc-400 dark:text-zinc-500">{q.num_quartos} unidades deste quarto</p>
@@ -287,14 +293,14 @@ export default function AdminReservations() {
                   <div className="flex items-center space-x-2 pt-2">
                     <button
                       onClick={() => { setEditingQuarto(q); setShowQuartoModal(true); }}
-                      className="flex-1 bg-zinc-100 dark:bg-zinc-800 text-black py-2 rounded-xl font-bold flex items-center justify-center space-x-2 hover:bg-zinc-200 transition-all"
+                      className="flex-1 bg-zinc-100 dark:bg-zinc-800 text-secondary py-2 rounded-xl font-bold flex items-center justify-center space-x-2 hover:bg-zinc-200 transition-all"
                     >
                       <Edit size={16} />
                       <span>Editar</span>
                     </button>
                     <button
                       onClick={() => handleDeleteQuarto(q.id)}
-                      className="p-2 text-red-500 hover:bg-red-50 rounded-xl transition-all"
+                      className="p-2 text-erro hover:bg-[#FAE9E9] rounded-xl transition-all"
                     >
                       <Trash2 size={20} />
                     </button>
@@ -369,7 +375,7 @@ export default function AdminReservations() {
                     type="checkbox"
                     checked={editingQuarto?.disponivel === 1} 
                     onChange={(e) => setEditingQuarto({...editingQuarto!, disponivel: e.target.checked ? 1 : 0})}
-                    className="w-5 h-5 rounded accent-emerald-500"
+                    className="w-5 h-5 rounded accent-primary-hover"
                   />
                   <label className="text-sm font-bold uppercase text-zinc-600 dark:text-zinc-300">Disponível para Reserva</label>
                 </div>

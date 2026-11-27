@@ -1,4 +1,4 @@
-import { useSettings } from "../contexts/SettingsContext";
+﻿import { useSettings } from "../contexts/SettingsContext";
 import { motion } from "motion/react";
 import { Facebook, Instagram, Twitter, Linkedin, User } from "lucide-react";
 import MediaImage from "../components/MediaImage";
@@ -37,7 +37,7 @@ export default function Team() {
   const banner = mediaUrl(siteConfig.equipa_banner_url || teamService?.banner_url);
 
   return (
-    <div className="min-h-screen bg-stone-50">
+    <div className="min-h-screen bg-fundo">
       <div className="relative h-[60vh] flex items-center justify-center overflow-hidden bg-secondary">
         <div className="absolute inset-0">
           {banner ? (

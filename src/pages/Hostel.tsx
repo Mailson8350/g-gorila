@@ -1,4 +1,4 @@
-import { useState, useEffect, FormEvent, useRef, useMemo, useCallback } from "react";
+﻿import { useState, useEffect, FormEvent, useRef, useMemo, useCallback } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, Calendar, MapPin, Users, Wifi } from "lucide-react";
 import { useSettings } from "../contexts/SettingsContext";
@@ -21,11 +21,11 @@ function AvailabilityDot({ livre, className = "" }: { livre: boolean; className?
     <span className={`inline-flex items-center gap-2 ${className}`} title={livre ? "Disponível" : "Ocupado"}>
       <span
         className={`h-3.5 w-3.5 shrink-0 rounded-full ring-2 ring-white/80 ${
-          livre ? "bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.65)]" : "bg-red-500 shadow-[0_0_10px_rgba(239,68,68,0.65)]"
+          livre ? "bg-sucesso shadow-[0_0_10px_rgba(16,185,129,0.65)]" : "bg-erro shadow-[0_0_10px_rgba(239,68,68,0.65)]"
         }`}
         aria-hidden
       />
-      <span className={`text-[10px] font-black uppercase tracking-widest ${livre ? "text-emerald-700" : "text-red-600"}`}>
+      <span className={`text-[10px] font-black uppercase tracking-widest ${livre ? "text-sucesso" : "text-erro"}`}>
         {livre ? "Disponível" : "Ocupado"}
       </span>
     </span>
@@ -133,7 +133,7 @@ export default function Hostel() {
   const heroImage = hostelService?.banner_url || quartos[0]?.imagem;
 
   return (
-    <div className="min-h-screen bg-white pb-24">
+    <div className="min-h-screen bg-fundo pb-24">
       <div className="relative h-[60vh] overflow-hidden bg-secondary">
         <img
           src={mediaUrl(heroImage)}
@@ -141,7 +141,7 @@ export default function Hostel() {
           className="w-full h-full object-cover opacity-60"
           referrerPolicy="no-referrer"
         />
-        <div className="absolute inset-0 bg-black/40" />
+        <div className="absolute inset-0 bg-secondary/40" />
         <div className="absolute inset-0 flex items-center">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
             <Link to="/servicos" className="inline-flex items-center space-x-2 text-white/80 hover:text-primary mb-8 transition-colors">
@@ -197,7 +197,7 @@ export default function Hostel() {
                   <div
                     key={room.id}
                     className={`bg-white rounded-2xl overflow-hidden shadow-xl border group card-hover transition-opacity ${
-                      livre ? "border-zinc-100" : "border-red-100 opacity-90"
+                      livre ? "border-zinc-100" : "border-[#F6DCDC] opacity-90"
                     }`}
                   >
                     <div className="aspect-video overflow-hidden relative">
@@ -226,7 +226,7 @@ export default function Hostel() {
                             setSelectedQuarto(String(room.id));
                             scrollToForm();
                           }}
-                          className="bg-secondary hover:bg-primary text-white hover:text-secondary px-6 py-3 rounded-lg font-bold text-sm transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+                          className="bg-primary hover:bg-primary-hover text-secondary px-6 py-3 rounded-lg font-bold text-sm transition-all disabled:opacity-40 disabled:cursor-not-allowed"
                         >
                           {t("reserve_now")}
                         </button>
@@ -345,8 +345,8 @@ export default function Hostel() {
                 >
                   {status === "loading" ? t("contact_status_loading") : t("hostel_confirm_booking")}
                 </button>
-                {status === "ok" && <p className="text-emerald-400 text-sm font-bold">Reserva registada com sucesso!</p>}
-                {status === "error" && <p className="text-red-400 text-sm font-bold">{errorMsg}</p>}
+                {status === "ok" && <p className="text-sucesso text-sm font-bold">Reserva registada com sucesso!</p>}
+                {status === "error" && <p className="text-erro text-sm font-bold">{errorMsg}</p>}
               </form>
 
               <div className="mt-12 pt-8 border-t border-white/10 text-center">

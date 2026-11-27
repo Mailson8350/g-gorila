@@ -1,4 +1,4 @@
-import { ReactNode, useEffect, useMemo, useState } from "react";
+﻿import { ReactNode, useEffect, useMemo, useState } from "react";
 import { Navigate, useLocation } from "react-router-dom";
 import clsx from "clsx";
 import { getBreadcrumbTrail } from "./menuConfig";
@@ -39,12 +39,12 @@ export default function AdminShell({ children }: AdminShellProps) {
   }
 
   return (
-    <div className="min-h-screen bg-stone-50 text-zinc-900 transition-colors duration-300 dark:bg-zinc-950 dark:text-zinc-100">
+    <div className="min-h-screen bg-fundo text-secondary transition-colors duration-300">
       <AdminStatsProvider>
         <div className="lg:flex lg:h-screen">
           <aside
             className={clsx(
-              "hidden lg:flex flex-col border-r border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950 transition-all duration-300 lg:h-screen",
+              "hidden lg:flex flex-col border-r border-borda bg-secondary transition-all duration-300 lg:h-screen",
               sidebarCollapsed ? "w-20" : "w-80"
             )}
           >
@@ -81,7 +81,7 @@ export default function AdminShell({ children }: AdminShellProps) {
               </div>
 
               <div className="flex flex-wrap gap-3">
-                <div className="rounded-3xl border border-zinc-200 bg-white/90 px-4 py-3 text-sm font-medium text-zinc-700 shadow-sm dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200">
+                <div className="rounded-3xl border border-primary-hover bg-primary-light px-4 py-3 text-sm font-medium text-secondary shadow-sm">
                   Modo admin ativo
                 </div>
               </div>
@@ -95,8 +95,8 @@ export default function AdminShell({ children }: AdminShellProps) {
 
       {sidebarOpen && (
         <div className="lg:hidden fixed inset-0 z-40">
-          <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={() => setSidebarOpen(false)} />
-          <div className="absolute left-0 top-0 h-full w-full max-w-[20rem] overflow-y-auto bg-white dark:bg-zinc-950 border-r border-zinc-200 dark:border-zinc-800 shadow-2xl p-6">
+          <div className="absolute inset-0 bg-secondary/40 backdrop-blur-sm" onClick={() => setSidebarOpen(false)} />
+          <div className="absolute left-0 top-0 h-full w-full max-w-[20rem] overflow-y-auto bg-secondary border-r border-borda shadow-2xl p-6">
             <AdminSidebar
               mobile
               collapsed={false}

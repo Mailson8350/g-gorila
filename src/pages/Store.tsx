@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+﻿import { useState, useEffect } from "react";
 import { Search, Filter, ShoppingCart, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useSettings } from "../contexts/SettingsContext";
@@ -53,7 +53,7 @@ export default function Store() {
   });
 
   return (
-    <div className="min-h-screen bg-white pb-24">
+    <div className="min-h-screen bg-fundo pb-24">
       {/* Header */}
       <div className="bg-secondary text-white py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useSettings } from "../contexts/SettingsContext";
 import { motion, AnimatePresence } from "motion/react";
@@ -33,7 +33,7 @@ export default function Portfolio() {
   const filteredProjects = filter === "All" ? projects : projects.filter((p) => p.tipo_evento === filter);
 
   return (
-    <motion.div className="min-h-screen bg-stone-50">
+    <motion.div className="min-h-screen bg-fundo">
       <div className="relative h-[60vh] flex items-center justify-center overflow-hidden bg-secondary">
         <div className="absolute inset-0">
           {banner ? (
@@ -114,7 +114,7 @@ export default function Portfolio() {
                       loading="lazy"
                       referrerPolicy="no-referrer"
                     />
-                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                    <div className="absolute inset-0 bg-secondary/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                       <div className="w-16 h-16 rounded-full bg-primary flex items-center justify-center text-secondary scale-0 group-hover:scale-100 transition-transform duration-500 delay-100">
                         <ArrowRight />
                       </div>

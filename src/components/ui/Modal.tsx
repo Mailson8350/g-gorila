@@ -1,4 +1,4 @@
-import { ReactNode, useEffect } from "react";
+﻿import { ReactNode, useEffect } from "react";
 import { X } from "lucide-react";
 
 interface ModalProps {
@@ -45,7 +45,7 @@ export default function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-secondary/60 backdrop-blur-sm"
       onClick={onClose}
       role="dialog"
       aria-modal="true"

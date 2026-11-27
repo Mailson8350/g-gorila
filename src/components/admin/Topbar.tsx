@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+﻿import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   Bell,
@@ -52,13 +52,13 @@ export default function AdminTopbar({
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-zinc-200 bg-white/90 backdrop-blur-xl transition-colors duration-300 dark:border-zinc-800 dark:bg-zinc-950">
+    <header className="sticky top-0 z-40 border-b border-borda bg-white transition-colors duration-300">
       <div className="mx-auto flex h-20 flex-wrap items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         <div className="flex min-w-0 flex-1 items-center gap-2">
           <button
             type="button"
             onClick={onToggleSidebar}
-            className="hidden h-11 w-11 items-center justify-center rounded-2xl border border-zinc-200 bg-white text-zinc-700 shadow-sm transition hover:border-zinc-300 hover:text-primary dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 lg:inline-flex"
+            className="hidden h-11 w-11 items-center justify-center rounded-2xl border border-borda bg-white text-secondary shadow-sm transition hover:border-primary-hover hover:text-primary lg:inline-flex"
             aria-label="Alternar navegação"
           >
             <Menu size={20} />
@@ -66,7 +66,7 @@ export default function AdminTopbar({
           <button
             type="button"
             onClick={onOpenMobileSidebar}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-zinc-200 bg-white text-zinc-700 shadow-sm transition hover:border-zinc-300 hover:text-primary dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-borda bg-white text-secondary shadow-sm transition hover:border-primary-hover hover:text-primary lg:hidden"
             aria-label="Abrir menu mobile"
           >
             <Menu size={20} />
@@ -88,7 +88,7 @@ export default function AdminTopbar({
           <button
             type="button"
             onClick={toggleTheme}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-zinc-200 bg-white text-zinc-700 shadow-sm transition hover:border-zinc-300 hover:text-primary dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-borda bg-white text-secondary shadow-sm transition hover:border-primary-hover hover:text-primary"
             aria-label="Alternar tema"
           >
             {themeMode === "dark" ? <Sun size={18} /> : <Moon size={18} />}
@@ -96,12 +96,12 @@ export default function AdminTopbar({
 
           <button
             type="button"
-            className="relative inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-zinc-200 bg-white text-zinc-700 shadow-sm transition hover:border-zinc-300 hover:text-primary dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
+            className="relative inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-borda bg-white text-secondary shadow-sm transition hover:border-primary-hover hover:text-primary"
             aria-label="Notificações"
           >
             <Bell size={20} />
             {notificationCount > 0 ? (
-              <span className="absolute -right-1 -top-1 inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-primary px-1.5 text-[10px] font-semibold text-white">
+              <span className="absolute -right-1 -top-1 inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-primary px-1.5 text-[10px] font-semibold text-secondary">
                 {notificationCount}
               </span>
             ) : (
@@ -115,11 +115,11 @@ export default function AdminTopbar({
             <button
               type="button"
               onClick={() => setProfileOpen((value) => !value)}
-              className="inline-flex items-center gap-3 rounded-3xl border border-zinc-200 bg-white px-3 py-2 text-sm font-semibold text-zinc-700 shadow-sm transition hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
+              className="inline-flex items-center gap-3 rounded-3xl border border-borda bg-white px-3 py-2 text-sm font-semibold text-secondary shadow-sm transition hover:border-primary-hover"
               aria-label="Abrir menu do perfil"
               aria-expanded={profileOpen}
             >
-              <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-primary text-white">
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-primary text-secondary">
                 {siteConfig.site_name?.charAt(0) || "G"}
               </span>
               <span className="hidden min-w-[100px] text-left sm:block">
@@ -145,7 +145,7 @@ export default function AdminTopbar({
                   <button
                     type="button"
                     onClick={handleLogout}
-                    className="flex w-full items-center gap-2 px-4 py-3 text-sm font-semibold text-red-600 transition hover:bg-red-50 dark:hover:bg-red-950 dark:text-red-400"
+                    className="flex w-full items-center gap-2 px-4 py-3 text-sm font-semibold text-erro transition hover:bg-[#FAE9E9] dark:text-erro"
                   >
                     <LogOut size={16} />
                     Sair

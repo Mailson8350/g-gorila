@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+﻿import React, { useState, useEffect } from "react";
 import { Users, Plus, Save, Trash2, Camera, User, Facebook, Instagram, Twitter, Linkedin } from "lucide-react";
 import ImageField from "../../components/admin/ImageField";
 import { mediaUrl } from "../../lib/media";
@@ -236,7 +236,7 @@ export default function AdminTeam() {
                   <button 
                     type="button"
                     onClick={handleDelete}
-                    className="text-red-500 font-bold flex items-center space-x-2 hover:bg-red-50 px-4 py-2 rounded-xl transition-all"
+                    className="text-erro font-bold flex items-center space-x-2 hover:bg-[#FAE9E9] px-4 py-2 rounded-xl transition-all"
                   >
                     <Trash2 size={18} />
                     <span>Remover Membro</span>

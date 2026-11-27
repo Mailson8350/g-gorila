@@ -74,8 +74,8 @@ export default function Footer() {
             <ul className="space-y-4">
               {[
                 { label: "Hostel", path: "/servicos/hostel" },
-                { label: "GB Som", path: "/servicos/gb-som" },
-                { label: "Gorila Eletrónica", path: "/servicos/gorila-eletronica" },
+                { label: "GBSOM", path: "/servicos/gb-som" },
+                { label: "GorilaTech - loja", path: "/servicos/gorila-eletronica" },
                 { label: "Gorila Mininus", path: "/servicos/gorila-mininus" },
               ].map((item) => (
                 <li key={item.path} translate="no">

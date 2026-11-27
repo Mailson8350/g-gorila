@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+﻿import { useState, useEffect } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import { ShoppingCart, ArrowLeft, Shield, Truck, RotateCcw, Check } from "lucide-react";
 import { useSettings } from "../contexts/SettingsContext";
@@ -98,9 +98,9 @@ export default function ProductDetail() {
   }
 
   return (
-    <div className="min-h-screen bg-stone-50 pb-24">
+    <div className="min-h-screen bg-fundo pb-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <Link to="/loja" className="inline-flex items-center space-x-2 text-zinc-400 hover:text-black mb-12 transition-colors group">
+        <Link to="/loja" className="inline-flex items-center space-x-2 text-zinc-400 hover:text-secondary mb-12 transition-colors group">
           <ArrowLeft size={20} className="group-hover:-translate-x-1 transition-transform" />
           <span className="font-bold uppercase tracking-widest text-xs">Voltar à Loja</span>
         </Link>
@@ -113,13 +113,13 @@ export default function ProductDetail() {
           </div>
 
           <div className="flex flex-col">
-            <span className="text-emerald-600 font-black uppercase tracking-[0.2em] text-xs mb-4">
+            <span className="text-sucesso font-black uppercase tracking-[0.2em] text-xs mb-4">
               {product.categoria_nome}
             </span>
             <h1 className="text-5xl font-black uppercase italic tracking-tighter text-zinc-900 mb-6 leading-none">
               {product.nome}
             </h1>
-            <p className="text-3xl font-black text-black mb-8">{formatPrice(product.preco)}</p>
+            <p className="text-3xl font-black text-secondary mb-8">{formatPrice(product.preco)}</p>
 
             <div className="prose prose-zinc mb-12">
               <p className="text-zinc-500 leading-relaxed text-lg">
@@ -131,7 +131,7 @@ export default function ProductDetail() {
               <button
                 type="button"
                 onClick={handleAddToCart}
-                className="w-full bg-black text-white py-6 rounded-2xl font-black uppercase tracking-widest flex items-center justify-center space-x-3 hover:bg-emerald-500 hover:text-black transition-all hover:scale-[1.02]"
+                className="w-full bg-secondary text-white py-6 rounded-2xl font-black uppercase tracking-widest flex items-center justify-center space-x-3 hover:bg-sucesso hover:text-secondary transition-all hover:scale-[1.02]"
               >
                 {added ? <Check size={24} /> : <ShoppingCart size={24} />}
                 <span>{added ? t("product_added") : t("product_add_to_cart")}</span>

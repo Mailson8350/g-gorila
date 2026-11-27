@@ -1,4 +1,4 @@
-import { ReactNode, useLayoutEffect } from "react";
+import { ReactNode, createElement, useLayoutEffect } from "react";
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from "react-router-dom";
 
 // Public Pages
@@ -79,10 +79,9 @@ export default function App() {
           {/* Admin Routes */}
           <Route path="/admin/login" element={<AdminLogin />} />
           <Route path="/admin" element={<Navigate to="/admin/dashboard" />} />
-          {adminRoutes.map((item) => {
-            const Page = item.component;
-            return <Route {...{ key: item.path }} path={item.path} element={<AdminShell><Page /></AdminShell>} />;
-          })}
+          {adminRoutes.map((item) =>
+            createElement(Route, { key: item.path, path: item.path, element: createElement(AdminShell, null, createElement(item.component)) })
+          )}
           <Route path="/admin/site" element={<Navigate to="/admin/configuracoes" replace />} />
           <Route path="/admin/equipamentos" element={<Navigate to="/admin/servicos" replace />} />
           <Route path="/admin/eventos" element={<Navigate to="/admin/servicos" replace />} />

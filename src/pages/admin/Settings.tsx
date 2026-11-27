@@ -1,4 +1,4 @@
-import React, { useState, useEffect, FormEvent } from "react";
+﻿import React, { useState, useEffect, FormEvent } from "react";
 import {
   Save,
   Globe,
@@ -45,7 +45,7 @@ function Field({
 }
 
 const inputClass =
-  "w-full bg-zinc-50 dark:bg-zinc-800 border border-zinc-100 dark:border-zinc-800 rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500";
+  "w-full bg-zinc-50 dark:bg-zinc-800 border border-zinc-100 dark:border-zinc-800 rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-primary-hover/30 focus:border-primary-hover";
 
 export default function AdminSettings() {
   const { refreshSiteConfig } = useSettings();
@@ -138,12 +138,12 @@ export default function AdminSettings() {
           <p className="text-zinc-500 dark:text-zinc-400 dark:text-zinc-500 font-medium">Central de gestão do website — reflete no portal público.</p>
         </div>
         {status === "ok" && (
-          <span className="flex items-center gap-2 text-emerald-600 text-sm font-bold">
+          <span className="flex items-center gap-2 text-sucesso text-sm font-bold">
             <CheckCircle2 size={18} /> Guardado com sucesso
           </span>
         )}
         {status === "error" && (
-          <span className="flex items-center gap-2 text-red-600 text-sm font-bold">
+          <span className="flex items-center gap-2 text-erro text-sm font-bold">
             <AlertCircle size={18} /> Erro ao guardar
           </span>
         )}
@@ -215,7 +215,7 @@ export default function AdminSettings() {
                   type="button"
                   onClick={() => setAboutLang(l)}
                   className={`px-4 py-2 rounded-lg text-xs font-black uppercase ${
-                    aboutLang === l ? "bg-emerald-500 text-black" : "bg-zinc-100 dark:bg-zinc-800"
+                    aboutLang === l ? "bg-sucesso text-secondary" : "bg-zinc-100 dark:bg-zinc-800"
                   }`}
                 >
                   {l}
@@ -375,7 +375,7 @@ export default function AdminSettings() {
                 {sliders.map((s, i) => (
                   <li key={i} className="flex items-center justify-between bg-zinc-50 dark:bg-zinc-800 rounded-lg px-3 py-2 text-xs">
                     <span className="truncate flex-1">{s.url}</span>
-                    <button type="button" onClick={() => removeSlider(i)} className="text-red-500 font-bold ml-2">
+                    <button type="button" onClick={() => removeSlider(i)} className="text-erro font-bold ml-2">
                       Remover
                     </button>
                   </li>

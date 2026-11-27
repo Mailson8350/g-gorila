@@ -1,4 +1,4 @@
-import { Link, useLocation, useNavigate } from "react-router-dom";
+﻿import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ChevronDown, ChevronRight, LogOut, MenuSquare } from "lucide-react";
 import { useEffect, useState } from "react";
 import clsx from "clsx";
@@ -49,24 +49,24 @@ export default function AdminSidebar({
   return (
     <div
       className={clsx(
-        "flex h-full flex-col overflow-hidden bg-white shadow-xl transition-all duration-300 dark:bg-zinc-950",
-        mobile ? "rounded-3xl" : "rounded-[32px] border border-zinc-200 dark:border-zinc-800"
+        "flex h-full flex-col overflow-hidden bg-secondary shadow-xl transition-all duration-300",
+        mobile ? "rounded-3xl" : "rounded-[32px] border border-borda"
       )}
     >
-      <div className="flex items-center justify-between gap-3 border-b border-zinc-200 p-5 dark:border-zinc-800">
+      <div className="flex items-center justify-between gap-3 border-b border-white/10 p-5">
         <Link
           to="/admin/dashboard"
           className="flex items-center gap-3"
           onClick={onItemClick}
           aria-label="Ir ao dashboard"
         >
-          <div className="flex h-12 w-12 items-center justify-center rounded-3xl bg-primary text-white shadow-lg">
+          <div className="flex h-12 w-12 items-center justify-center rounded-3xl bg-primary text-secondary shadow-lg">
             <MediaImage src={siteConfig.logo_url} alt="Logo" className="h-full w-full object-cover" />
           </div>
           {!collapsed && (
             <div>
-              <p className="text-xs uppercase tracking-[0.35em] text-zinc-500 dark:text-zinc-400">Painel</p>
-              <h2 className="text-base font-black uppercase tracking-tight text-zinc-950 dark:text-white">
+              <p className="text-xs uppercase tracking-[0.35em] text-zinc-400">Painel</p>
+              <h2 className="text-base font-black uppercase tracking-tight text-white">
                 {siteConfig.site_name || "Gorila"}
               </h2>
             </div>
@@ -77,7 +77,7 @@ export default function AdminSidebar({
           <button
             type="button"
             onClick={onToggleCollapse}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-zinc-200 bg-zinc-50 text-zinc-600 transition hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-white/20 bg-white/10 text-zinc-200 transition hover:bg-white/20"
             aria-label="Alternar barra lateral"
           >
             <MenuSquare size={18} />
@@ -89,7 +89,7 @@ export default function AdminSidebar({
         {adminMenu.map((section) => (
           <div key={section.title} className="mb-6">
             {!collapsed && (
-              <p className="px-4 pb-3 text-[10px] font-black uppercase tracking-[0.24em] text-zinc-500 dark:text-zinc-400">
+              <p className="px-4 pb-3 text-[10px] font-black uppercase tracking-[0.24em] text-zinc-400">
                 {section.title}
               </p>
             )}
@@ -111,15 +111,15 @@ export default function AdminSidebar({
                           "group flex items-center justify-between gap-3 rounded-3xl px-4 py-3 transition-all duration-200",
                           collapsed ? "justify-center" : "justify-between",
                           active
-                            ? "bg-primary text-white shadow-lg"
-                            : "bg-zinc-50 text-zinc-700 hover:bg-primary/10 hover:text-secondary dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800"
+                            ? "bg-primary text-secondary shadow-lg"
+                            : "bg-white/5 text-zinc-300 hover:bg-primary/15 hover:text-white"
                         )}
                       >
                         <div className="relative flex min-w-0 items-center gap-3">
-                          <span className={clsx("text-zinc-500 transition-colors duration-200", active ? "text-white" : "group-hover:text-secondary dark:text-zinc-300 dark:group-hover:text-white")}>{item.icon ? <item.icon size={18} /> : null}</span>
+                          <span className={clsx("text-zinc-400 transition-colors duration-200", active ? "text-secondary" : "group-hover:text-white")}>{item.icon ? <item.icon size={18} /> : null}</span>
                           {itemBadgeCount ? (
                             <span className={clsx(
-                              "absolute -right-2 top-0 inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-primary px-1.5 text-[10px] font-semibold text-white",
+                              "absolute -right-2 top-0 inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-primary px-1.5 text-[10px] font-semibold text-secondary",
                               collapsed ? "translate-x-1/2" : ""
                             )}>
                               {itemBadgeCount}
@@ -127,7 +127,7 @@ export default function AdminSidebar({
                           ) : null}
                           {!collapsed && <span className="truncate text-sm font-semibold">{item.title}</span>}
                         </div>
-                        {!collapsed && active && <ChevronRight size={16} className="text-white" />}
+                        {!collapsed && active && <ChevronRight size={16} className="text-secondary" />}
                       </Link>
                     ) : (
                       <div>
@@ -143,12 +143,12 @@ export default function AdminSidebar({
                             "group flex w-full items-center justify-between gap-3 rounded-3xl px-4 py-3 transition-all duration-200",
                             collapsed ? "justify-center" : "justify-between",
                             active
-                              ? "bg-primary text-white shadow-lg"
-                              : "bg-zinc-50 text-zinc-700 hover:bg-primary/10 hover:text-secondary dark:bg-zinc-900 dark:text-zinc-100 dark:hover:bg-zinc-800"
+                              ? "bg-primary text-secondary shadow-lg"
+                              : "bg-white/5 text-zinc-300 hover:bg-primary/15 hover:text-white"
                           )}
                         >
                           <div className="flex items-center gap-3">
-                            <span className={clsx("text-zinc-500 transition-colors duration-200", active ? "text-white" : "group-hover:text-secondary dark:text-zinc-300 dark:group-hover:text-white")}>{item.icon ? <item.icon size={18} /> : null}</span>
+                            <span className={clsx("text-zinc-400 transition-colors duration-200", active ? "text-secondary" : "group-hover:text-white")}>{item.icon ? <item.icon size={18} /> : null}</span>
                             {!collapsed && <span className="text-sm font-semibold">{item.title}</span>}
                           </div>
                           {!collapsed && (
@@ -157,7 +157,7 @@ export default function AdminSidebar({
                               className={clsx(
                                 "transform transition-transform duration-200",
                                 expanded ? "rotate-180" : "rotate-0",
-                                active ? "text-white" : "text-zinc-500"
+                                active ? "text-secondary" : "text-zinc-500"
                               )}
                             />
                           )}
@@ -180,8 +180,8 @@ export default function AdminSidebar({
                                     className={clsx(
                                       "flex min-w-0 items-center gap-3 rounded-2xl px-4 py-2 text-sm transition-all duration-200",
                                       childActive
-                                        ? "bg-primary/15 text-primary"
-                                        : "text-zinc-600 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800"
+                                        ? "bg-primary-light text-secondary"
+                                        : "text-zinc-300 hover:bg-white/10"
                                     )}
                                   >
                                     <span className="w-2 rounded-full bg-zinc-400 dark:bg-zinc-500" />
@@ -206,7 +206,7 @@ export default function AdminSidebar({
         <button
           type="button"
           onClick={handleLogout}
-          className="flex w-full items-center justify-center gap-2 rounded-3xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700 transition hover:bg-red-100 dark:border-red-900/70 dark:bg-red-950/70 dark:text-red-300"
+          className="flex w-full items-center justify-center gap-2 rounded-3xl border border-[#F6DCDC] bg-[#FAE9E9] px-4 py-3 text-sm font-semibold text-erro transition hover:bg-[#F6DCDC] dark:border-erro/70 dark:bg-erro/70 dark:text-erro"
         >
           <LogOut size={18} />
           {!collapsed ? "Sair do Sistema" : "Sair"}
