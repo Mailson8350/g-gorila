@@ -18,3 +18,5 @@ View your app in AI Studio: https://ai.studio/apps/90c26470-3d42-41a6-843d-47f36
 2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
 3. Run the app:
    `npm run dev`
+# g-gorila
+# g-gorila
