@@ -1,0 +1,10 @@
+{
+    "titulo": "Teste Galeria",
+    "descricao": "x",
+    "imagem": "",
+    "imagens": [
+        "https://kcuaizyevrggpvwatqho.supabase.co/storage/v1/object/public/gorila-uploads/equipa/1796060586211-d7604e1106b5.png"
+    ],
+    "data": "2026-01-01",
+    "tipo_evento": "Teste"
+}

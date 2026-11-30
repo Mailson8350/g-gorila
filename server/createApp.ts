@@ -20,6 +20,16 @@ import { getUploadsStaticDir } from "./media";
 import path from "path";
 
 const JWT_SECRET = process.env.JWT_SECRET || "gorila-secret-key-2024";
+
+/** Converte erros de validação do multer (imagem inválida / demasiado grande) em 400 legível. */
+function multerErrorToHttp(err: unknown): { status: number; message: string } | null {
+  const e = err as { code?: string; message?: string } | null;
+  if (!e) return null;
+  if (e.code === "LIMIT_FILE_SIZE") return { status: 400, message: "Imagem muito grande (máx. 5MB)." };
+  if (e.code === "LIMIT_UNEXPECTED_FILE") return { status: 400, message: "Campo de ficheiro inesperado no formulário de upload." };
+  if (e.message === "Apenas imagens são permitidas") return { status: 400, message: e.message };
+  return null;
+}
 const memoryUpload = multer({
   storage: multer.memoryStorage(),
   limits: { fileSize: 5 * 1024 * 1024 },
@@ -119,7 +129,17 @@ export function createApp(): express.Application {
   app.post(
     "/api/admin/upload/:folder",
     authenticateAdmin,
-    memoryUpload.array("files", 10),
+    (req, res, next) => {
+      // Aceita 'files' (múltiplas, GalleryField) ou 'file' (única, ImageField).
+      memoryUpload.any()(req, res, (err) => {
+        const mapped = multerErrorToHttp(err);
+        if (mapped) {
+          res.status(mapped.status).json({ error: mapped.message });
+          return;
+        }
+        next(err);
+      });
+    },
     asyncHandler(async (req, res) => {
       let files = req.files as Express.Multer.File[] | undefined;
       if ((!files || files.length === 0) && req.file) {

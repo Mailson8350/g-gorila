@@ -53,7 +53,7 @@ export default function ImageField({
       try {
         data = await res.json();
       } catch {
-        setUploadError("Resposta inválida do servidor.");
+        setUploadError(`Resposta inválida do servidor (${res.status}).`);
         return;
       }
 
@@ -62,6 +62,8 @@ export default function ImageField({
       } else {
         setUploadError(data.error || `Erro ao enviar imagem (${res.status})`);
       }
+      // Nota: erros 400 (ex.: "Imagem muito grande (máx. 5MB).", "Apenas imagens
+      // são permitidas") são devolvidos pelo servidor em { error } e mostrados abaixo.
     } catch {
       setUploadError("Falha de rede ao enviar a imagem.");
     } finally {
