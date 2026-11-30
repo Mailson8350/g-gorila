@@ -16,6 +16,8 @@ import {
 } from "./helpers";
 import type { UploadFolder } from "./uploads";
 import { UPLOAD_FOLDERS } from "./uploads";
+import { getUploadsStaticDir } from "./media";
+import path from "path";
 
 const JWT_SECRET = process.env.JWT_SECRET || "gorila-secret-key-2024";
 const memoryUpload = multer({
@@ -59,9 +61,8 @@ export function createApp(): express.Application {
   const app = express();
   app.use(express.json({ limit: "10mb" }));
 
-  app.use((req, _res, next) => {
-    next();
-  });
+  // Serve imagens guardadas localmente em /uploads (dev e produção local).
+  app.use("/uploads", express.static(getUploadsStaticDir(), { maxAge: "1h" }));
 
   app.get(
     "/api/health",
