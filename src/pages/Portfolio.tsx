@@ -2,7 +2,7 @@
 import { Link } from "react-router-dom";
 import { useSettings } from "../contexts/SettingsContext";
 import { motion, AnimatePresence } from "motion/react";
-import { ArrowRight, Calendar, Tag, Images } from "lucide-react";
+import { ArrowRight, Calendar, Tag, Images, ChevronLeft, ChevronRight } from "lucide-react";
 import MediaImage from "../components/MediaImage";
 import Modal from "../components/ui/Modal";
 import { usePublicList } from "../hooks/usePublicList";
@@ -18,11 +18,18 @@ interface PortfolioProject {
   tipo_evento: string;
 }
 
+function getProjectImages(project: PortfolioProject): string[] {
+  return [project.imagem, ...(Array.isArray(project.imagens) ? project.imagens : [])]
+    .filter((image): image is string => typeof image === "string" && image.trim().length > 0)
+    .slice(0, 5);
+}
+
 export default function Portfolio() {
   const { services, language, siteConfig, t } = useSettings();
   const { data: projects, loading } = usePublicList<PortfolioProject>("/api/portfolio");
   const [filter, setFilter] = useState("All");
   const [detail, setDetail] = useState<PortfolioProject | null>(null);
+  const [activeImage, setActiveImage] = useState(0);
 
   const portfolioService = services.find((s) => s.id === "portfolio");
   const nome =
@@ -104,7 +111,10 @@ export default function Portfolio() {
                   exit={{ opacity: 0, scale: 0.8 }}
                   transition={{ duration: 0.4 }}
                   className="group cursor-pointer"
-                  onClick={() => setDetail(project)}
+                  onClick={() => {
+                    setDetail(project);
+                    setActiveImage(0);
+                  }}
                 >
                   <div className="relative aspect-video rounded-[2.5rem] overflow-hidden mb-6 shadow-2xl bg-zinc-200">
                     <MediaImage
@@ -120,8 +130,7 @@ export default function Portfolio() {
                       </div>
                     </div>
                     {(() => {
-                      const gallery = Array.isArray(project.imagens) ? project.imagens : [];
-                      const photoCount = 1 + gallery.length;
+                      const photoCount = getProjectImages(project).length;
                       return photoCount > 1 ? (
                         <div className="absolute bottom-4 right-4 flex items-center gap-1.5 bg-white/95 text-zinc-900 px-3 py-1.5 rounded-full text-[11px] font-black uppercase tracking-widest shadow-lg">
                           <Images size={14} /> {photoCount} fotos
@@ -179,20 +188,86 @@ export default function Portfolio() {
 
       <Modal
         open={detail !== null}
-        onClose={() => setDetail(null)}
+        onClose={() => {
+          setDetail(null);
+          setActiveImage(0);
+        }}
         title={detail?.titulo}
         maxWidth="max-w-3xl"
       >
         {detail && (
           <div>
-            <div className="aspect-video bg-zinc-100">
-              <img
-                src={mediaUrl(detail.imagem)}
-                alt={detail.titulo}
-                className="w-full h-full object-cover"
-                referrerPolicy="no-referrer"
-              />
-            </div>
+            {(() => {
+              const photos = getProjectImages(detail);
+              const currentIndex = Math.min(activeImage, Math.max(photos.length - 1, 0));
+              const changeImage = (direction: number) => {
+                if (photos.length > 1) {
+                  setActiveImage((currentIndex + direction + photos.length) % photos.length);
+                }
+              };
+
+              return (
+                <>
+                  <div className="relative aspect-video bg-zinc-100">
+                    {photos[currentIndex] && (
+                      <MediaImage
+                        src={photos[currentIndex]}
+                        alt={`${detail.titulo} — foto ${currentIndex + 1}`}
+                        className="w-full h-full object-cover"
+                        referrerPolicy="no-referrer"
+                      />
+                    )}
+                    {photos.length > 1 && (
+                      <>
+                        <button
+                          type="button"
+                          aria-label="Foto anterior"
+                          onClick={() => changeImage(-1)}
+                          className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-black/60 p-2 text-white hover:bg-black/80"
+                        >
+                          <ChevronLeft size={22} />
+                        </button>
+                        <button
+                          type="button"
+                          aria-label="Foto seguinte"
+                          onClick={() => changeImage(1)}
+                          className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-black/60 p-2 text-white hover:bg-black/80"
+                        >
+                          <ChevronRight size={22} />
+                        </button>
+                        <span className="absolute bottom-3 right-3 rounded-full bg-black/65 px-3 py-1 text-xs font-bold text-white">
+                          {currentIndex + 1} / {photos.length}
+                        </span>
+                      </>
+                    )}
+                  </div>
+                  {photos.length > 1 && (
+                    <div className="flex gap-3 overflow-x-auto px-6 pt-4">
+                      {photos.map((url, index) => (
+                        <button
+                          key={`${url}-${index}`}
+                          type="button"
+                          aria-label={`Ver foto ${index + 1}`}
+                          aria-current={index === currentIndex}
+                          onClick={() => setActiveImage(index)}
+                          className={`h-16 w-20 flex-shrink-0 overflow-hidden rounded-xl border-2 ${
+                            index === currentIndex ? "border-primary" : "border-transparent opacity-70 hover:opacity-100"
+                          }`}
+                        >
+                          <MediaImage
+                            src={url}
+                            alt=""
+                            className="h-full w-full object-cover"
+                            loading="lazy"
+                            referrerPolicy="no-referrer"
+                          />
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </>
+              );
+            })()}
             <div className="p-8 space-y-4">
               <div className="flex flex-wrap items-center gap-4 text-[10px] font-black uppercase tracking-[0.2em] text-zinc-400">
                 {detail.data && (
@@ -210,32 +285,6 @@ export default function Portfolio() {
                 <p className="text-zinc-600 leading-relaxed whitespace-pre-line">{detail.descricao}</p>
               )}
 
-              {Array.isArray(detail.imagens) && detail.imagens.length > 0 && (
-                <div>
-                  <h4 className="text-[10px] font-black uppercase tracking-widest text-zinc-400 mb-3 flex items-center gap-1">
-                    <Images size={12} /> Galeria do evento
-                  </h4>
-                  <div className="grid grid-cols-3 sm:grid-cols-4 gap-3">
-                    {detail.imagens.map((url, i) => (
-                      <a
-                        key={`${url}-${i}`}
-                        href={mediaUrl(url)}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="group relative aspect-square rounded-2xl overflow-hidden bg-zinc-100"
-                      >
-                        <img
-                          src={mediaUrl(url)}
-                          alt={`${detail.titulo} — foto ${i + 1}`}
-                          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                          loading="lazy"
-                          referrerPolicy="no-referrer"
-                        />
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              )}
             </div>
           </div>
         )}

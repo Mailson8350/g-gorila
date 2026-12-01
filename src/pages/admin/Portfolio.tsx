@@ -19,6 +19,7 @@ export default function AdminPortfolio() {
     data: new Date().toISOString().split("T")[0],
     tipo_evento: ""
   };
+  const maxGalleryPhotos = formData?.imagem ? 4 : 5;
 
   const fetchProjects = async () => {
     setLoading(true);
@@ -69,13 +70,17 @@ export default function AdminPortfolio() {
         },
         body: JSON.stringify(formData)
       });
-      if (res.ok) {
-        alert("Projeto guardado com sucesso!");
-        setIsNew(false);
-        fetchProjects();
+      if (!res.ok) {
+        const result = await res.json().catch(() => ({}));
+        alert(result.error || `Não foi possível guardar o projeto (${res.status}).`);
+        return;
       }
+      alert("Projeto guardado com sucesso!");
+      setIsNew(false);
+      fetchProjects();
     } catch (e) {
       console.error(e);
+      alert("Falha de rede ao guardar o projeto.");
     }
   };
 
@@ -224,11 +229,14 @@ export default function AdminPortfolio() {
                   </div>
 
                   <GalleryField
-                    label="Galeria do evento (múltiplas fotos)"
-                    hint="Fotos adicionais que aparecem no modal do portfólio público."
+                    label="Galeria do projeto (até 5 fotos no total)"
+                    hint={formData.imagem
+                      ? "A capa conta como uma foto. Pode adicionar até 4 fotos adicionais."
+                      : "Sem capa definida: pode adicionar até 5 fotos à galeria."}
                     value={Array.isArray(formData.imagens) ? formData.imagens : []}
                     onChange={(imagens) => setFormData({ ...formData, imagens })}
                     folder="portfolio"
+                    maxItems={maxGalleryPhotos}
                   />
                 </div>
               </div>

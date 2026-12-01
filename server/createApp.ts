@@ -941,11 +941,19 @@ function registerHostelAndRest(app: express.Application) {
     asyncHandler(async (req, res) => {
       const { id, titulo, descricao, imagem, data, tipo_evento, imagens } = req.body;
       const supabase = getSupabaseAdmin();
-      const gallery = Array.isArray(imagens) ? imagens.filter((u: unknown) => typeof u === "string" && u) : [];
+      if (imagens !== undefined && (!Array.isArray(imagens) || imagens.some((url: unknown) => typeof url !== "string" || !url.trim()))) {
+        res.status(400).json({ error: "A galeria deve conter apenas URLs de imagens válidas." });
+        return;
+      }
+      const gallery = Array.isArray(imagens) ? imagens : [];
       const portfolioId = parseExistingId(id);
       if (portfolioId) {
         const { data: prev } = await supabase.from("portfolio").select("imagem").eq("id", portfolioId).maybeSingle();
         const imagemUrl = await img("portfolio", imagem, prev?.imagem);
+        if (gallery.length + (imagemUrl ? 1 : 0) > 5) {
+          res.status(400).json({ error: "Cada projeto pode ter até 5 fotos no total, incluindo a capa." });
+          return;
+        }
         const { error } = await supabase
           .from("portfolio")
           .update({ titulo, descricao, imagem: imagemUrl, data, tipo_evento, imagens: gallery })
@@ -954,6 +962,10 @@ function registerHostelAndRest(app: express.Application) {
         res.json({ success: true, id: portfolioId });
       } else {
         const imagemUrl = await img("portfolio", imagem);
+        if (gallery.length + (imagemUrl ? 1 : 0) > 5) {
+          res.status(400).json({ error: "Cada projeto pode ter até 5 fotos no total, incluindo a capa." });
+          return;
+        }
         const { data: row, error } = await supabase
           .from("portfolio")
           .insert({ titulo, descricao, imagem: imagemUrl, data, tipo_evento, imagens: gallery })

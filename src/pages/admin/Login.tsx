@@ -1,104 +1,234 @@
-﻿import { useState, FormEvent } from "react";
-import { useNavigate } from "react-router-dom";
-import { Lock, User, ArrowRight } from "lucide-react";
+import { useState, type FormEvent } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import {
+  ArrowLeft,
+  ArrowRight,
+  CircleAlert,
+  Eye,
+  EyeOff,
+  LockKeyhole,
+  LoaderCircle,
+  ShieldCheck,
+  UserRound,
+} from "lucide-react";
 import SeoHead from "../../components/SeoHead";
+import gorilaLogo from "../../../imagens/logo gorila.jpeg";
 
 export default function AdminLogin() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState("");
   const navigate = useNavigate();
 
   const handleLogin = async (e: FormEvent) => {
     e.preventDefault();
+    setError("");
+    setIsSubmitting(true);
+
     try {
       const res = await fetch("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username, password })
+        body: JSON.stringify({ username, password }),
       });
-      const data = await res.json();
-      if (res.ok) {
-        localStorage.setItem("adminToken", data.token);
-        localStorage.setItem("adminUser", JSON.stringify(data.user));
-        navigate("/admin/dashboard");
-      } else {
-        setError(data.error || "Erro ao fazer login");
+      const data = await res.json().catch(() => null);
+
+      if (!res.ok) {
+        setError(data?.error || "Não foi possível iniciar sessão. Verifique os seus dados.");
+        return;
       }
-    } catch (err) {
-      setError("Erro de conexão com o servidor");
+      if (!data?.token || !data?.user) {
+        setError("Resposta inválida do servidor. Tente novamente.");
+        return;
+      }
+
+      localStorage.setItem("adminToken", data.token);
+      localStorage.setItem("adminUser", JSON.stringify(data.user));
+      navigate("/admin/dashboard");
+    } catch {
+      setError("Erro de conexão com o servidor. Verifique a sua ligação e tente novamente.");
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
   return (
-    <div className="min-h-screen bg-fundo flex items-center justify-center p-4">
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#101211] p-4 sm:p-8">
       <SeoHead title="Admin Login" />
-      <div className="max-w-md w-full">
-        <div className="text-center mb-12">
-          <div className="w-20 h-20 bg-primary rounded-3xl mx-auto mb-6 flex items-center justify-center overflow-hidden shadow-2xl">
-            <img 
-              src="/uploads/site/placeholder.svg" 
-              alt="Gorila Logo" 
-              className="w-full h-full object-cover"
-              referrerPolicy="no-referrer"
-            />
-          </div>
-          <h1 translate="no" className="text-4xl font-black text-zinc-950 dark:text-white uppercase italic tracking-tighter">
-            Gorila <span className="text-sucesso">Admin</span>
-          </h1>
-          <p className="text-zinc-500 dark:text-zinc-400 dark:text-zinc-500 mt-2 font-medium">Painel de Gestão Empresarial</p>
-        </div>
+      <div aria-hidden="true" className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-primary/10 blur-3xl" />
+      <div aria-hidden="true" className="pointer-events-none absolute -bottom-48 -right-32 h-[32rem] w-[32rem] rounded-full bg-emerald-500/10 blur-3xl" />
 
-        <div className="bg-white dark:bg-zinc-900 p-8 rounded-[2.5rem] border border-zinc-100 dark:border-zinc-800 shadow-2xl">
-          <form onSubmit={handleLogin} className="space-y-6">
+      <div className="relative grid w-full max-w-6xl overflow-hidden rounded-[2rem] bg-white shadow-[0_32px_100px_rgba(0,0,0,0.45)] md:min-h-[680px] md:grid-cols-2">
+        <section className="relative hidden flex-col justify-between overflow-hidden bg-[#191c1a] p-10 text-white md:flex lg:p-14">
+          <div aria-hidden="true" className="absolute -right-24 top-24 h-72 w-72 rounded-full border border-white/5" />
+          <div aria-hidden="true" className="absolute -right-12 top-36 h-48 w-48 rounded-full border border-white/5" />
+          <div aria-hidden="true" className="absolute -bottom-36 -left-28 h-96 w-96 rounded-full bg-primary/10 blur-3xl" />
+
+          <div className="relative z-10">
+            <div className="inline-flex items-center gap-3 rounded-2xl bg-white p-3 shadow-xl">
+              <img src={gorilaLogo} alt="Gorila Group" className="h-14 w-auto max-w-[220px] object-contain" />
+            </div>
+            <p className="mt-10 text-xs font-black uppercase tracking-[0.3em] text-primary">
+              Plataforma de gestão
+            </p>
+            <h1 className="mt-5 max-w-md text-5xl font-black leading-[1.04] tracking-tight text-white lg:text-6xl">
+              Tudo sob
+              <br />
+              controlo.
+              <span className="mt-2 block text-primary">Num só lugar.</span>
+            </h1>
+            <p className="mt-6 max-w-sm text-base leading-7 text-zinc-400">
+              Aceda ao painel da Gorila para gerir conteúdos, serviços e projetos com simplicidade.
+            </p>
+          </div>
+
+          <div className="relative z-10 flex items-center justify-between gap-4 border-t border-white/10 pt-6">
+            <div className="flex items-center gap-3">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/5 text-primary">
+                <ShieldCheck size={20} />
+              </span>
+              <div>
+                <p className="text-sm font-bold text-white">Área protegida</p>
+                <p className="mt-0.5 text-xs text-zinc-500">Acesso exclusivo à equipa</p>
+              </div>
+            </div>
+            <span className="hidden text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-600 lg:block">
+              Gorila Group
+            </span>
+          </div>
+        </section>
+
+        <section className="flex flex-col justify-center px-6 py-10 sm:px-12 md:px-10 lg:px-16">
+          <div className="mb-9 flex items-center justify-between md:hidden">
+            <img src={gorilaLogo} alt="Gorila Group" className="h-10 w-auto max-w-[170px] object-contain" />
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-zinc-100 text-zinc-700">
+              <ShieldCheck size={20} />
+            </span>
+          </div>
+
+          <div className="mb-8">
+            <p className="mb-3 text-xs font-black uppercase tracking-[0.25em] text-emerald-700">
+              Painel de gestão
+            </p>
+            <h2 className="text-3xl font-black tracking-tight text-zinc-950 sm:text-4xl">
+              Bem-vindo de volta
+            </h2>
+            <p className="mt-3 text-sm leading-6 text-zinc-500">
+              Introduza os seus dados para aceder à área administrativa.
+            </p>
+          </div>
+
+          <form onSubmit={handleLogin} className="space-y-5">
             <div className="space-y-2">
-              <label className="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400 dark:text-zinc-500 ml-1">Utilizador</label>
-              <div className="relative">
-                <User className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-600 dark:text-zinc-300" size={18} />
-                <input 
-                  type="text" 
+              <label htmlFor="admin-username" className="text-sm font-bold text-zinc-700">
+                Utilizador
+              </label>
+              <div className="group relative">
+                <UserRound
+                  aria-hidden="true"
+                  className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400 transition-colors group-focus-within:text-emerald-700"
+                  size={19}
+                />
+                <input
+                  id="admin-username"
+                  name="username"
+                  type="text"
+                  autoComplete="username"
+                  autoCapitalize="none"
+                  required
                   value={username}
-                  onChange={(e) => setUsername(e.target.value)}
-                  className="w-full bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 rounded-2xl pl-12 pr-4 py-4 text-secondary focus:ring-2 focus:ring-primary-hover focus:border-transparent transition-all outline-none"
-                  placeholder="admin"
+                  onChange={(e) => {
+                    setUsername(e.target.value);
+                    setError("");
+                  }}
+                  className="w-full rounded-2xl border border-zinc-200 bg-zinc-50 py-4 pl-12 pr-4 text-zinc-900 outline-none transition placeholder:text-zinc-400 focus:border-emerald-700 focus:bg-white focus:ring-4 focus:ring-emerald-700/10"
+                  placeholder="O seu utilizador"
                 />
               </div>
             </div>
 
             <div className="space-y-2">
-              <label className="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500 dark:text-zinc-400 dark:text-zinc-500 ml-1">Palavra-passe</label>
-              <div className="relative">
-                <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-600 dark:text-zinc-300" size={18} />
-                <input 
-                  type="password" 
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="w-full bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 rounded-2xl pl-12 pr-4 py-4 text-secondary focus:ring-2 focus:ring-primary-hover focus:border-transparent transition-all outline-none"
-                  placeholder="••••••••"
+              <label htmlFor="admin-password" className="text-sm font-bold text-zinc-700">
+                Palavra-passe
+              </label>
+              <div className="group relative">
+                <LockKeyhole
+                  aria-hidden="true"
+                  className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400 transition-colors group-focus-within:text-emerald-700"
+                  size={19}
                 />
+                <input
+                  id="admin-password"
+                  name="password"
+                  type={showPassword ? "text" : "password"}
+                  autoComplete="current-password"
+                  required
+                  value={password}
+                  onChange={(e) => {
+                    setPassword(e.target.value);
+                    setError("");
+                  }}
+                  className="w-full rounded-2xl border border-zinc-200 bg-zinc-50 py-4 pl-12 pr-12 text-zinc-900 outline-none transition placeholder:text-zinc-400 focus:border-emerald-700 focus:bg-white focus:ring-4 focus:ring-emerald-700/10"
+                  placeholder="Introduza a sua palavra-passe"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((visible) => !visible)}
+                  aria-label={showPassword ? "Ocultar palavra-passe" : "Mostrar palavra-passe"}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-2 text-zinc-400 transition hover:bg-zinc-100 hover:text-zinc-700"
+                >
+                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                </button>
               </div>
             </div>
 
             {error && (
-              <div className="bg-erro/10 border border-erro/20 text-erro text-xs font-bold py-3 rounded-xl text-center">
-                {error}
+              <div
+                role="alert"
+                className="flex items-start gap-3 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700"
+              >
+                <CircleAlert className="mt-0.5 shrink-0" size={18} />
+                <span>{error}</span>
               </div>
             )}
 
-            <button 
-              type="submit" 
-              className="w-full btn-primary flex items-center justify-center space-x-2"
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="group flex w-full items-center justify-center gap-3 rounded-2xl bg-[#191c1a] px-6 py-4 font-bold text-white shadow-lg shadow-zinc-900/10 transition hover:bg-emerald-800 hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-emerald-700/20 disabled:cursor-not-allowed disabled:opacity-70"
             >
-              <span>Entrar no Painel</span>
-              <ArrowRight size={18} />
+              {isSubmitting ? (
+                <>
+                  <LoaderCircle className="animate-spin" size={19} />
+                  <span>A autenticar...</span>
+                </>
+              ) : (
+                <>
+                  <span>Entrar no painel</span>
+                  <ArrowRight className="transition-transform group-hover:translate-x-1" size={19} />
+                </>
+              )}
             </button>
           </form>
-        </div>
 
-        <p className="text-center mt-8 text-zinc-600 dark:text-zinc-300 text-[10px] uppercase tracking-widest font-bold">
-          &copy; {new Date().getFullYear()} Gorila Group. Acesso Restrito.
-        </p>
+          <div className="mt-7 flex items-center justify-center gap-2 text-xs text-zinc-400">
+            <LockKeyhole size={14} />
+            <span>As suas credenciais são transmitidas de forma segura.</span>
+          </div>
+
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-zinc-100 pt-6">
+            <Link to="/" className="inline-flex items-center gap-2 text-sm font-semibold text-zinc-500 transition hover:text-zinc-900">
+              <ArrowLeft size={16} />
+              Voltar ao site
+            </Link>
+            <span className="text-xs text-zinc-400">
+              &copy; {new Date().getFullYear()} Gorila Group
+            </span>
+          </div>
+        </section>
       </div>
-    </div>
+    </main>
   );
 }
