@@ -1,6 +1,6 @@
-﻿import { FormEvent, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { ArrowLeft, Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
+import { FormEvent, useState } from "react";
+import { Link } from "react-router-dom";
+import { ArrowLeft, CheckCircle2, Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
 import { useCart } from "../contexts/CartContext";
 import { useSettings } from "../contexts/SettingsContext";
 import MediaImage from "../components/MediaImage";
@@ -8,12 +8,12 @@ import MediaImage from "../components/MediaImage";
 export default function Cart() {
   const { items, removeItem, updateQuantity, clearCart, totalPrice } = useCart();
   const { formatPrice, t } = useSettings();
-  const navigate = useNavigate();
   const [nome, setNome] = useState("");
   const [email, setEmail] = useState("");
   const [telefone, setTelefone] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "ok" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
+  const [codigoConfirmacao, setCodigoConfirmacao] = useState("");
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -39,9 +39,16 @@ export default function Cart() {
       });
       const data = await res.json();
       if (res.ok) {
+        if (!/^[A-F0-9]{10}$/.test(data.codigo_confirmacao)) {
+          setStatus("error");
+          setErrorMsg(
+            "O pedido foi enviado, mas não recebemos um código válido. Contacte a Gorila antes de enviar outro pedido."
+          );
+          return;
+        }
         clearCart();
+        setCodigoConfirmacao(data.codigo_confirmacao);
         setStatus("ok");
-        setTimeout(() => navigate("/loja"), 2500);
       } else {
         setStatus("error");
         setErrorMsg(data.error || "Erro ao enviar pedido.");
@@ -78,9 +85,22 @@ export default function Cart() {
         </h1>
 
         {status === "ok" ? (
-          <div className="bg-[#E8F3ED] border border-[#B5DCC5] rounded-2xl p-12 text-center">
-            <p className="text-sucesso font-bold text-lg">{t("cart_order_success")}</p>
-            <p className="text-sucesso mt-2">Entraremos em contacto em breve.</p>
+          <div className="mx-auto max-w-2xl rounded-3xl border border-[#B5DCC5] bg-[#E8F3ED] p-8 text-center sm:p-12">
+            <CheckCircle2 size={48} className="mx-auto mb-4 text-sucesso" />
+            <p className="text-sucesso font-bold text-xl">{t("cart_order_success")}</p>
+            <p className="mt-2 text-zinc-600">Guarde este código e apresente-o quando vier levantar o pedido.</p>
+            <div className="mx-auto mt-6 max-w-lg rounded-2xl border border-[#B5DCC5] bg-white px-4 py-5">
+              <p className="mb-2 text-xs font-black uppercase tracking-[0.2em] text-zinc-500">
+                Código de confirmação
+              </p>
+              <code className="break-all font-mono text-lg font-black tracking-[0.12em] text-zinc-900 sm:text-2xl">
+                {codigoConfirmacao}
+              </code>
+            </div>
+            <p className="mt-4 text-sm text-zinc-500">O código deixa de ser válido depois de o pedido ser confirmado.</p>
+            <Link to="/loja" className="btn-primary mt-8 inline-flex">
+              {t("cart_continue_shopping")}
+            </Link>
           </div>
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">

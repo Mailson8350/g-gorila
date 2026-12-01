@@ -1,10 +1,12 @@
 import express, { type Request, type Response, type NextFunction } from "express";
+import { randomBytes } from "node:crypto";
 import jwt from "jsonwebtoken";
 import bcrypt from "bcryptjs";
 import multer from "multer";
 import { getSupabaseAdmin, isSupabaseConfigured } from "./supabaseClient";
 import { resolveImageInputAsync, uploadFileBuffer } from "./media";
 import { readSiteConfigAsync, writeSiteConfigAsync } from "./siteConfigSupabase";
+import { servicePathFromId } from "../src/lib/serviceRoutes";
 import {
   TURISMO_TAXA_POR_PESSOA,
   parseExistingId,
@@ -515,23 +517,45 @@ export function createApp(): express.Application {
     authenticateAdmin,
     asyncHandler(async (req, res) => {
       const service = req.body;
-      if (!service.id?.trim() || !service.path?.trim()) {
-        res.status(400).json({ error: "ID e caminho são obrigatórios." });
+      const serviceId = typeof service.id === "string" ? service.id.trim() : "";
+      if (!serviceId) {
+        res.status(400).json({ error: "O ID do serviço é obrigatório." });
         return;
       }
       const supabase = getSupabaseAdmin();
-      const { data: prev } = await supabase
+      const { data: prev, error: previousError } = await supabase
         .from("servicos")
-        .select("logo_url, banner_url")
-        .eq("id", service.id)
+        .select("logo_url, banner_url, path")
+        .eq("id", serviceId)
         .maybeSingle();
+      if (previousError) throw previousError;
+      const path = prev ? String(service.path || prev.path || "").trim() : servicePathFromId(serviceId);
+      if (!path) {
+        res.status(400).json({ error: "O caminho do serviço é obrigatório." });
+        return;
+      }
+      if (!prev) {
+        const { data: pathOwner, error: pathError } = await supabase
+          .from("servicos")
+          .select("id")
+          .eq("path", path)
+          .limit(1)
+          .maybeSingle();
+        if (pathError) throw pathError;
+        if (pathOwner) {
+          res.status(409).json({ error: "Esta rota já está em uso. Escolha outro ID para o serviço." });
+          return;
+        }
+      }
       const payload = {
         ...service,
+        id: serviceId,
+        path,
         logo_url: await img("servicos", service.logo_url, prev?.logo_url),
         banner_url: await img("servicos", service.banner_url, prev?.banner_url),
       };
       if (prev) {
-        const { error } = await supabase.from("servicos").update(payload).eq("id", service.id);
+        const { error } = await supabase.from("servicos").update(payload).eq("id", serviceId);
         if (error) throw error;
       } else {
         const { error } = await supabase.from("servicos").insert(payload);
@@ -858,19 +882,31 @@ function registerHostelAndRest(app: express.Application) {
         res.status(400).json({ error: "Total inválido." });
         return;
       }
-      const { data, error } = await getSupabaseAdmin()
-        .from("pedidos")
-        .insert({
-          nome_cliente: nome_cliente.trim(),
-          email_cliente: email_cliente?.trim() || "",
-          telefone: telefone?.trim() || "",
-          itens: JSON.stringify(itens),
-          total: totalNum,
-        })
-        .select("id")
-        .single();
-      if (error) throw error;
-      res.json({ id: data.id, message: "Pedido registado com sucesso." });
+      const supabase = getSupabaseAdmin();
+      for (let attempt = 0; attempt < 3; attempt++) {
+        const codigo_confirmacao = randomBytes(5).toString("hex").toUpperCase();
+        const { data, error } = await supabase
+          .from("pedidos")
+          .insert({
+            nome_cliente: nome_cliente.trim(),
+            email_cliente: email_cliente?.trim() || "",
+            telefone: telefone?.trim() || "",
+            itens: JSON.stringify(itens),
+            total: totalNum,
+            codigo_confirmacao,
+          })
+          .select("id, codigo_confirmacao")
+          .single();
+        if (!error) {
+          res.json({
+            id: data.id,
+            codigo_confirmacao: data.codigo_confirmacao,
+            message: "Pedido registado com sucesso.",
+          });
+          return;
+        }
+        if (error.code !== "23505" || attempt === 2) throw error;
+      }
     })
   );
 
@@ -888,9 +924,17 @@ function registerHostelAndRest(app: express.Application) {
     "/api/admin/pedidos/:id/status",
     authenticateAdmin,
     asyncHandler(async (req, res) => {
+      const { status } = req.body;
+      if (!["pendente", "concluido", "cancelado"].includes(status)) {
+        res.status(400).json({ error: "Estado do pedido inválido." });
+        return;
+      }
       const { error } = await getSupabaseAdmin()
         .from("pedidos")
-        .update({ status: req.body.status })
+        .update({
+          status,
+          ...(status === "concluido" || status === "cancelado" ? { codigo_confirmacao: null } : {}),
+        })
         .eq("id", req.params.id);
       if (error) throw error;
       res.json({ success: true });

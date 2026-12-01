@@ -3,6 +3,7 @@ import { Plus, Save, Palette, Link as LinkIcon, Globe, Trash2 } from "lucide-rea
 import { useSettings } from "../../contexts/SettingsContext";
 import ImageField from "../../components/admin/ImageField";
 import ServiceOptionsPanel from "../../components/admin/ServiceOptionsPanel";
+import { servicePathFromId } from "../../lib/serviceRoutes";
 
 const ADMIN_SERVICO_KEY = "adminSelectedServicoId";
 
@@ -59,15 +60,26 @@ export default function AdminServices() {
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+    setFormData({
+      ...formData,
+      [name]: value,
+      ...(isNew && name === "id" ? { path: servicePathFromId(value) } : {}),
+    });
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.id || !formData.path) {
-      alert("ID e Path são obrigatórios");
+    const serviceId = String(formData.id || "").trim();
+    if (!serviceId || (!isNew && !String(formData.path || "").trim())) {
+      alert("O ID do serviço é obrigatório.");
       return;
     }
+    const payload = {
+      ...formData,
+      id: serviceId,
+      path: isNew ? servicePathFromId(serviceId) : formData.path.trim(),
+    };
     setLoading(true);
     const token = localStorage.getItem("adminToken");
     try {
@@ -77,15 +89,15 @@ export default function AdminServices() {
           "Content-Type": "application/json",
           "Authorization": `Bearer ${token}`
         },
-        body: JSON.stringify(formData)
+        body: JSON.stringify(payload)
       });
       if (res.ok) {
-        sessionStorage.setItem(ADMIN_SERVICO_KEY, formData.id);
+        sessionStorage.setItem(ADMIN_SERVICO_KEY, serviceId);
         alert("Serviço guardado com sucesso!");
         setIsNew(false);
         await refreshServices();
         try {
-          const svcRes = await fetch(`/api/servicos/${encodeURIComponent(formData.id)}`, { cache: "no-store" });
+          const svcRes = await fetch(`/api/servicos/${encodeURIComponent(serviceId)}`, { cache: "no-store" });
           if (svcRes.ok) {
             const updated = await svcRes.json();
             setSelectedService(updated);
@@ -250,8 +262,21 @@ export default function AdminServices() {
                     />
                   </div>
                   <div>
-                    <label className="text-[10px] font-bold uppercase text-zinc-400 dark:text-zinc-500 ml-1">Caminho / Rota (ex: /servicos/loja)</label>
-                    <input name="path" value={formData.path} onChange={handleChange} className="w-full bg-zinc-50 dark:bg-zinc-800 p-3 rounded-xl border-none focus:ring-2 focus:ring-black" />
+                    <label className="text-[10px] font-bold uppercase text-zinc-400 dark:text-zinc-500 ml-1">
+                      {isNew ? "Rota pública (automática)" : "Caminho / Rota"}
+                    </label>
+                    <input
+                      name="path"
+                      value={formData.path}
+                      onChange={handleChange}
+                      readOnly={isNew}
+                      className="w-full bg-zinc-50 dark:bg-zinc-800 p-3 rounded-xl border-none focus:ring-2 focus:ring-black read-only:text-zinc-500"
+                    />
+                    {isNew && (
+                      <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+                        A rota é gerada automaticamente a partir do ID e abrirá o painel deste serviço.
+                      </p>
+                    )}
                   </div>
                 </div>
               </div>

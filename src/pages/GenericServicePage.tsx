@@ -1,5 +1,5 @@
 ﻿
-import { Link, useParams } from "react-router-dom";
+import { Link, useLocation, useParams } from "react-router-dom";
 import { useSettings } from "../contexts/SettingsContext";
 import { motion } from "motion/react";
 import { useState, useEffect, FormEvent, useMemo } from "react";
@@ -38,14 +38,19 @@ interface Opcao {
 
 export default function GenericServicePage({ serviceId: propServiceId }: { serviceId?: string }) {
   const { serviceId: paramServiceId } = useParams();
-  const serviceId = propServiceId || paramServiceId;
+  const requestedServiceId = propServiceId || paramServiceId;
+  const { pathname } = useLocation();
   const { services, language, formatPrice, siteConfig, t } = useSettings();
+  const normalizedPath = pathname.replace(/\/+$/, "") || "/";
   const service = useMemo(() => {
-    const fromDb = services.find((s) => s.id === serviceId);
+    const fromDb =
+      services.find((s) => s.id === requestedServiceId) ||
+      services.find((s) => (s.path || "").replace(/\/+$/, "") === normalizedPath);
     if (fromDb) return fromDb;
-    if (serviceId === "sobre") return fallbackSobreFromSiteConfig(siteConfig);
+    if (requestedServiceId === "sobre") return fallbackSobreFromSiteConfig(siteConfig);
     return undefined;
-  }, [services, serviceId, siteConfig]);
+  }, [services, requestedServiceId, normalizedPath, siteConfig]);
+  const serviceId = service?.id || requestedServiceId;
   const [items, setItems] = useState<Opcao[]>([]);
   const [loadingItems, setLoadingItems] = useState(false);
   const [showRequestModal, setShowRequestModal] = useState(false);

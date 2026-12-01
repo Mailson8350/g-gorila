@@ -44,44 +44,45 @@ export default function Services() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-16 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {services.map((service, idx) => (
-            <motion.div
-              key={service.id}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: idx * 0.1 }}
-              className="group bg-white rounded-2xl overflow-hidden shadow-2xl border border-zinc-100 card-hover"
-            >
-              <div className="aspect-video overflow-hidden relative">
-                <MediaImage
-                  src={service.banner_url}
-                  alt={(service as any)[`nome_${language}`]}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                  referrerPolicy="no-referrer"
-                />
-                <div className="absolute inset-0 bg-secondary/20 group-hover:bg-secondary/40 transition-colors" />
-                <div 
-                  className="absolute top-6 left-6 text-secondary p-4 rounded-xl shadow-xl transition-all group-hover:scale-110"
-                  style={{ backgroundColor: service.cor_paleta || "#FFC107" }}
-                >
-                  {getIcon(service.id)}
+            <Link key={service.id} to={service.path} className="block h-full">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: idx * 0.1 }}
+                className="group h-full bg-white rounded-2xl overflow-hidden shadow-2xl border border-zinc-100 card-hover"
+              >
+                <div className="aspect-video overflow-hidden relative">
+                  <MediaImage
+                    src={service.banner_url}
+                    alt={(service as any)[`nome_${language}`]}
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                    referrerPolicy="no-referrer"
+                  />
+                  <div className="absolute inset-0 bg-secondary/20 group-hover:bg-secondary/40 transition-colors" />
+                  <div
+                    className="absolute top-6 left-6 text-secondary p-4 rounded-xl shadow-xl transition-all group-hover:scale-110"
+                    style={{ backgroundColor: service.cor_paleta || "#FFC107" }}
+                  >
+                    {getIcon(service.id)}
+                  </div>
                 </div>
-              </div>
-              <div className="p-10">
-                <h3 className="text-2xl font-display font-bold mb-4 transition-colors group-hover:text-[var(--service-color)]" style={{ "--service-color": service.cor_paleta } as any}>
-                  {(service as any)[`nome_${language}`]}
-                </h3>
-                <p className="text-zinc-500 mb-8 leading-relaxed h-12 line-clamp-2">
-                  {(service as any)[`descricao_${language}`]}
-                </p>
-                <Link 
-                  to={service.path} 
-                  className="inline-flex items-center space-x-3 text-sm font-bold uppercase tracking-widest text-secondary hover:text-primary transition-colors"
-                >
-                  <span style={{ color: service.cor_paleta }}>{t("explore")}</span>
-                  <ArrowRight size={16} style={{ color: service.cor_paleta }} />
-                </Link>
-              </div>
-            </motion.div>
+                <div className="p-10">
+                  <h3
+                    className="text-2xl font-display font-bold mb-4 transition-colors group-hover:text-[var(--service-color)]"
+                    style={{ "--service-color": service.cor_paleta } as any}
+                  >
+                    {(service as any)[`nome_${language}`]}
+                  </h3>
+                  <p className="text-zinc-500 mb-8 leading-relaxed h-12 line-clamp-2">
+                    {(service as any)[`descricao_${language}`]}
+                  </p>
+                  <span className="inline-flex items-center space-x-3 text-sm font-bold uppercase tracking-widest text-secondary transition-colors">
+                    <span style={{ color: service.cor_paleta }}>{t("explore")}</span>
+                    <ArrowRight size={16} style={{ color: service.cor_paleta }} />
+                  </span>
+                </div>
+              </motion.div>
+            </Link>
           ))}
         </div>
       </div>
